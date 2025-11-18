@@ -1,0 +1,9 @@
+ignores:
+  # types
+  - '@types/node'
+
+  # because depcheck is stupid
+  - '@lavamoat/policy'
+
+  # from monorepo
+  - '@typescript-eslint/parser'

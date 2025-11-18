@@ -1,0 +1,13 @@
+{
+  "resources": {
+    "foo": {
+      "globals": { "foo": true },
+      "builtin": { "fs": true },
+      "packages": { "bar": true },
+      "native": false
+    }
+  },
+  "root": {
+    "usePolicy": "foo"
+  }
+}

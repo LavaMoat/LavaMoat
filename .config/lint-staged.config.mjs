@@ -4,7 +4,7 @@
 const isFormattable = (filename) => !filename.includes('/node_modules/')
 
 /** @type {import('lint-staged').Configuration} */
-module.exports = {
+export default {
   '*.js': (files) => {
     const formattableFiles = files.filter(isFormattable)
     return formattableFiles.length
@@ -22,10 +22,14 @@ module.exports = {
   },
   '*.json': (files) => {
     const formattableFiles = files.filter(
-      (p) => isFormattable(p) && !/\/(?:package-lock|policy)[^/]*\.json$/.test(p)
+      (p) =>
+        isFormattable(p) && !/\/(?:package-lock|policy)[^/]*\.json$/.test(p)
     )
     return formattableFiles.length
       ? [`prettier --write ${formattableFiles.join(' ')}`]
       : []
   },
+  // automatically rebuild the policy schema when it changes
+  'packages/policy/src/policy-schema.ts':
+    'npm run --workspace=@lavamoat/policy build:schema',
 }

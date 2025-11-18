@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "foo": {
+      "globals": { "foo.bar": "write" }
+    }
+  }
+}
