@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "": {
+      "globals": { "foo": true }
+    }
+  }
+}

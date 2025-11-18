@@ -1,0 +1,4 @@
+{
+  "resources": {},
+  "include": { "name": "", "modules": ["bar"] }
+}

@@ -281,6 +281,11 @@ export default defineConfig(
       'n/no-extraneous-import': 'off',
       'n/no-extraneous-require': 'off',
       'n/no-missing-require': 'off',
+
+      'ava/no-import-test-files': [
+        'error',
+        { files: ['**/*.test.{js,mjs,cjs,ts,mts,cts}'] },
+      ],
     },
   },
 
@@ -501,6 +506,14 @@ export default defineConfig(
       '@typescript-eslint/triple-slash-reference': 'off',
       // TODO: ensure this is safe to disable
       'prefer-const': 'off',
+    },
+  },
+
+  // --- packages/policy ---
+  {
+    files: ['packages/policy/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
     },
   },
 
