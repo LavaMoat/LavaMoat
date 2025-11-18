@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "not a canonical name!": {
+      "globals": { "foo": true }
+    }
+  }
+}
