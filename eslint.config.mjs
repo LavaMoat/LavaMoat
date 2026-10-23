@@ -504,6 +504,14 @@ export default defineConfig(
     },
   },
 
+  // --- packages/dictionary ---
+  {
+    files: ['packages/dictionary/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+    },
+  },
+
   {
     files: ['scripts/*/*.{js,mjs,cjs}'],
     rules: {
