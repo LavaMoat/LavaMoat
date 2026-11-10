@@ -7,11 +7,12 @@
 import chalk from 'chalk'
 import nodePath from 'node:path'
 import { stripVTControlCharacters as stripAnsi } from 'node:util'
-import { toPath } from './util.js'
+import { toKeypath, toPath } from './util.js'
 
 export { stripAnsi }
 
 /**
+ * @import {ZodError} from '@lavamoat/policy'
  * @import {ChalkFunction} from 'chalk'
  */
 
@@ -152,11 +153,32 @@ export const spinner = chalk.magentaBright.bold
 export const hazard = chalk.yellowBright.bold('⚠')
 
 /**
+ * Formats an error symbol.
+ *
+ * @returns {string}
+ */
+export const fatal = chalk.redBright.bold('✖')
+
+/**
+ * Formats an info symbol.
+ *
+ * @returns {string}
+ */
+export const info = chalk.blueBright.bold('ℹ')
+
+/**
  * Formats a chevron symbol.
  *
  * @returns {string}
  */
 export const chevron = chalk.blackBright('›')
+
+/**
+ * Formats a debug symbol.
+ *
+ * @returns {string}
+ */
+export const note = chalk.grey.bold('■')
 
 /**
  * Clears the current line.
@@ -174,3 +196,26 @@ export const clearLine = () => {
  * @returns {string} Human-readable duration in seconds
  */
 export const seconds = (duration) => `${hrCode(`~${duration.toFixed(2)}`)}`
+
+/**
+ * Prettifies a Zod error.
+ *
+ * Used by {@link assertLavaMoatPolicy}
+ *
+ * @param {ZodError} error Zod error to prettify
+ * @returns {string} Prettified error message
+ */
+export const prettifyZodError = ({ issues: errorIssues }) => {
+  const issues = errorIssues.toSorted(
+    (a, b) => (a.path ?? []).length - (b.path ?? []).length
+  )
+
+  return issues
+    .reduce((acc, { message, path }) => {
+      acc = [...acc, `  ${chevron} ${message}`]
+      return path.length
+        ? [...acc, `    ${chevron} at ${hrCode(toKeypath(path.map(String)))}`]
+        : acc
+    }, /** @type {string[]} */ ([]))
+    .join('\n')
+}
