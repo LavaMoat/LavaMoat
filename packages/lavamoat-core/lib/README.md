@@ -4,7 +4,7 @@ From the repository root, update the lockdown bundle and rebuild the transforms
 from the installed SES package:
 
 ```sh
-npm run --workspace=packages/core lib:ses
+npm run --workspace=packages/lavamoat-core lib:ses
 ```
 
 To rebuild only the transforms from a local SES checkout instead:
