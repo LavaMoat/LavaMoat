@@ -5,3 +5,4 @@ projectIgnorePaths:
   - '**/test/**/fixture/**'
   - '**/test/**/fixtures/**'
   - '**/example*/**'
+  - 'packages/core/scenarios/**'
