@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "cjs-shake-package>cjs-shake-shared": {
+      "packages": {
+        "cjs-shake-package>cjs-shake-unused-method": true
+      }
+    },
+    "cjs-shake-package>cjs-shake-unused-method": {
+      "globals": {
+        "cjsShakeUnusedGlobal.value": true
+      }
+    }
+  }
+}
