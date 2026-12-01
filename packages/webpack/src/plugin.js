@@ -12,7 +12,10 @@ const {
 } = require('webpack')
 const browserResolve = require('browser-resolve')
 
-const { generateIdentifierLookup } = require('./buildtime/aa.js')
+const {
+  generateIdentifierLookup,
+  getKnownResourceIds,
+} = require('./buildtime/aa.js')
 const diag = require('./buildtime/diagnostics.js')
 const { assertFields, progress } = require('./buildtime/utils.js')
 
@@ -370,6 +373,12 @@ class LavaMoatPlugin {
                       compilation.moduleGraph.getOutgoingConnections(module),
                   })),
                   overwritePolicyWithOverride: STORE.options.generatePolicyIncludeOverrides,
+                  treeshake: STORE.options.policyTreeshake_experimental,
+                  knownResourceIds: getKnownResourceIds({
+                    paths: moduleData.knownPaths,
+                    contextModules: moduleData.contextModules,
+                    canonicalNameMap: STORE.canonicalNameMap,
+                  }),
                 })
               : loadPolicy({
                   policyFromOptions: STORE.options.policy,

@@ -47,6 +47,35 @@ const crossReference = (neededIds, policyIds) => {
 }
 
 /**
+ * Collects ids of resources (packages) that have at least one module in the
+ * webpack compilation. Anything else in the policy was either not used, or
+ * optimized away by webpack (e.g. treeshaken).
+ *
+ * @param {object} options
+ * @param {{ path: string; moduleId: string | number }[]} options.paths
+ * @param {{ moduleId: string | number; context: string }[]} options.contextModules
+ * @param {CanonicalNameMap} options.canonicalNameMap
+ * @returns {Set<string>}
+ */
+const getKnownResourceIds = ({ paths, contextModules, canonicalNameMap }) => {
+  const known = new Set()
+  for (const { path } of paths) {
+    if (path) {
+      known.add(getPackageNameForModulePath(canonicalNameMap, path))
+    }
+  }
+  for (const { context } of contextModules) {
+    // The context in Context Module represents a package the CM is capable of loading from.
+    const resourceId = getPackageNameForModulePath(canonicalNameMap, context)
+    if (resourceId) {
+      known.add(resourceId)
+    }
+  }
+  return known
+}
+exports.getKnownResourceIds = getKnownResourceIds
+
+/**
  * @import {CanonicalNameMap} from '@lavamoat/aa'
  * @import {
  *   LavaMoatPolicy,
@@ -151,9 +180,11 @@ exports.generateIdentifierLookup = ({
   // It might give us identifiers that are more stable and would surely be much faster.
 
   const pathLookup = pathsToIdentifiers()
-  const identifiersWithKnownPaths = new Set(
-    Object.values(pathLookup).map((pl) => pl.aa)
-  )
+  const identifiersWithKnownPaths = getKnownResourceIds({
+    paths,
+    contextModules,
+    canonicalNameMap,
+  })
 
   crossReference(identifiersWithKnownPaths, usedIdentifiers)
 
@@ -174,17 +205,42 @@ exports.generateIdentifierLookup = ({
    * @param {any} resource
    * @returns
    */
-  const translateResource = (resource) => ({
-    ...resource,
-    packages:
-      resource.packages &&
-      Object.fromEntries(
+  const translateResource = (resource) => {
+    if (!resource.packages) {
+      return resource
+    }
+    return {
+      ...resource,
+      packages: Object.fromEntries(
         Object.entries(resource.packages).map(([id, value]) => [
           translate(id),
           value,
         ])
       ),
-  })
+    }
+  }
+
+  /**
+   * Removes grants for packages that have no modules in the bundle, e.g.
+   * because webpack treeshook them. Grants for packages that webpack collapsed
+   * a reexport into are kept, because the modules they point to are in the
+   * bundle.
+   *
+   * @param {ResourcePolicy} resource
+   * @returns {ResourcePolicy}
+   */
+  const dropGrantsToMissingPackages = (resource) => {
+    if (!resource.packages) {
+      return resource
+    }
+    const { packages, ...rest } = resource
+    const kept = Object.fromEntries(
+      Object.entries(packages).filter(([id]) =>
+        identifiersWithKnownPaths.has(id)
+      )
+    )
+    return Object.keys(kept).length > 0 ? { ...rest, packages: kept } : rest
+  }
 
   /**
    * @param {ResourcePolicy} resource
@@ -204,7 +260,10 @@ exports.generateIdentifierLookup = ({
       resources: Object.fromEntries(
         Object.entries(resources)
           .filter(([id]) => identifiersWithKnownPaths.has(id)) // only saves resources that are actually used
-          .map(([id, resource]) => [id, stripMetaFromResource(resource)])
+          .map(([id, resource]) => [
+            id,
+            stripMetaFromResource(dropGrantsToMissingPackages(resource)),
+          ])
       ),
     }
     return strippedPolicy
@@ -235,7 +294,9 @@ exports.generateIdentifierLookup = ({
             .filter(([id]) => identifiersWithKnownPaths.has(id)) // only saves resources that are actually used
             .map(([id, resource]) => [
               translate(id),
-              stripMetaFromResource(translateResource(resource)),
+              stripMetaFromResource(
+                translateResource(dropGrantsToMissingPackages(resource))
+              ),
             ])
         ),
       }

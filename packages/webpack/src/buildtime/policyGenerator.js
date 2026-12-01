@@ -19,9 +19,64 @@ const diag = require('./diagnostics')
  * @typedef {import('webpack').NormalModule | import('webpack').ExternalModule} InspectableWebpackModule
  */
 
-/** @import {LavaMoatPolicy, ResourceMetadata} from '@lavamoat/types' */
+/**
+ * @import {
+ *   LavaMoatPolicy,
+ *   ResourceMetadata
+ * } from '@lavamoat/types'
+ */
 /** @import {CanonicalNameMap} from '@lavamoat/aa' */
-/** @import {NormalModule, Module} from 'webpack' */
+/**
+ * @import {
+ *   Module,
+ *   NormalModule
+ * } from 'webpack'
+ */
+
+/**
+ * Removes resources that have no modules in the bundle.
+ *
+ * @param {LavaMoatPolicy} policy
+ * @param {Set<string>} knownResourceIds
+ * @returns {LavaMoatPolicy}
+ */
+const dropTreeshakenResources = (policy, knownResourceIds) => ({
+  ...policy,
+  resources: Object.fromEntries(
+    Object.entries(policy.resources || {}).filter(([id]) =>
+      knownResourceIds.has(id)
+    )
+  ),
+})
+
+/**
+ * Lists grants in `packages` that point at packages missing from the bundle in
+ * `meta.treeshaken` of the resource holding them. The grants themselves are
+ * left alone because they reflect the dependency graph.
+ *
+ * @param {LavaMoatPolicy} policy
+ * @param {Set<string>} knownResourceIds
+ * @returns {LavaMoatPolicy}
+ */
+const annotateTreeshakenPackages = (policy, knownResourceIds) => ({
+  ...policy,
+  resources: Object.fromEntries(
+    Object.entries(policy.resources || {}).map(([id, resource]) => {
+      const treeshaken = Object.keys(resource.packages || {})
+        .filter((dep) => !knownResourceIds.has(dep))
+        .sort()
+      return [
+        id,
+        treeshaken.length > 0
+          ? {
+              ...resource,
+              meta: /** @type {any} */ ({ ...resource.meta, treeshaken }),
+            }
+          : resource,
+      ]
+    })
+  ),
+})
 
 module.exports = {
   stringifyPolicyReliably: jsonStringifySortedPolicy,
@@ -73,9 +128,25 @@ module.exports = {
    * @param {IsBuiltinFn} opts.isBuiltin
    * @param {ModuleWithConnections[]} opts.modulesToInspect
    * @param {boolean | undefined} opts.overwritePolicyWithOverride
+   * @param {Set<string>} [opts.knownResourceIds] - Resources that have modules
+   *   in the bundle. Required for `treeshake`.
+   * @param {boolean} [opts.treeshake] - Experimental. Removes resources that
+   *   are not in the bundle from the generated policy and lists the treeshaken
+   *   packages in `meta.treeshaken` of the resources that have a grant for
+   *   them. Resources are removed before overrides are applied, so resources
+   *   from overrides remain; the annotation happens after, so it covers grants
+   *   from overrides too.
    * @returns {LavaMoatPolicy}
    */
-  generatePolicy({ canonicalNameMap, location, isBuiltin, modulesToInspect, overwritePolicyWithOverride }) {
+  generatePolicy({
+    canonicalNameMap,
+    location,
+    isBuiltin,
+    modulesToInspect,
+    overwritePolicyWithOverride,
+    knownResourceIds,
+    treeshake,
+  }) {
     const { applyOverride } = loadPoliciesSync({
       policyPath: path.join(location, 'policy.json'),
       policyOverridePath: path.join(location, 'policy-override.json'),
@@ -206,13 +277,36 @@ module.exports = {
       }
       policy.resources[packageName].meta = packageMeta
     })
-    const overriddenPolicy = applyOverride(policy);
+    const treeshakeEnabled = !!(treeshake && knownResourceIds)
+    // Resources are dropped before overrides are applied, so top level
+    // resources coming from overrides remain.
+    const generatedPolicy = treeshakeEnabled
+      ? dropTreeshakenResources(
+          policy,
+          /** @type {Set<string>} */ (knownResourceIds)
+        )
+      : policy
+    const overriddenPolicy = applyOverride(generatedPolicy)
+    // Annotating happens after overrides, so that package grants from overrides
+    // are listed as treeshaken too, if they are.
+    /** @param {LavaMoatPolicy} p */
+    const annotate = (p) =>
+      treeshakeEnabled
+        ? annotateTreeshakenPackages(
+            p,
+            /** @type {Set<string>} */ (knownResourceIds)
+          )
+        : p
+    const finalPolicy = annotate(overriddenPolicy)
+    const policyToWrite = overwritePolicyWithOverride
+      ? finalPolicy
+      : annotate(generatedPolicy)
     mkdirSync(location, { recursive: true })
     writeFileSync(
       path.join(location, 'policy.json'),
-      jsonStringifySortedPolicy(overwritePolicyWithOverride ? overriddenPolicy : policy),
+      jsonStringifySortedPolicy(policyToWrite),
       'utf8'
     )
-    return overriddenPolicy
+    return finalPolicy
   },
 }
