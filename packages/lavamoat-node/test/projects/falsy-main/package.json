@@ -6,6 +6,6 @@
   "dependencies": {
     "a": "file:./node-modules/a",
     "b": "file:./node-modules/b",
-    "events": "^3.2.0"
+    "events": "3.2.0"
   }
 }
