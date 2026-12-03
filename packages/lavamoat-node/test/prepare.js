@@ -18,10 +18,7 @@ const os = require('node:os')
 
 const exec = promisify(execFile)
 
-/**
- * @todo Change this to `npm@latest` when Node.js v16 support is dropped
- */
-const LAVAMOAT_PM = process.env.LAVAMOAT_PM ?? 'npm@9'
+const LAVAMOAT_PM = process.env.LAVAMOAT_PM ?? 'npm@11'
 const PROJECTS_DIR = path.join(__dirname, 'projects')
 
 /**
@@ -86,10 +83,18 @@ async function setupAppleSilicon(cwd) {
   if (KECCAK in dependencies) {
     console.debug(`Rebuilding ${KECCAK} for ${os.platform()}/${os.arch()}...`)
     const keccakPath = resolveDependencyFrom(cwd, KECCAK)
-    spawnSync(COREPACK_BIN, [LAVAMOAT_PM, 'exec', 'node-gyp-build'], {
+    const result = spawnSync(COREPACK_BIN, [LAVAMOAT_PM, 'exec', 'node-gyp-build'], {
       cwd: keccakPath,
       stdio: 'inherit',
     })
+    if (result.error) {
+      throw result.error
+    }
+    if (result.status !== 0) {
+      throw new Error(
+        `Failed to rebuild ${KECCAK} (exit code ${result.status ?? 'unknown'})`
+      )
+    }
   }
 }
 
