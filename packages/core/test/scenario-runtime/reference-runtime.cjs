@@ -2,9 +2,9 @@
 /**
  * Test-only reference runtime for scenario fixtures.
  *
- * Enforces a LavaMoat policy using `endowmentsToolkit`, `scuttle` —
- * no `generateKernel` involved. Run inside a Worker so that `globalThis`
- * scuttling has real effect.
+ * Enforces a LavaMoat policy using `endowmentsToolkit`, `scuttle` — no
+ * `generateKernel` involved. Run inside a Worker so that `globalThis` scuttling
+ * has real effect.
  *
  * @packageDocumentation
  */
@@ -28,6 +28,7 @@ const { packageNameForPath } = require('./package-name-for-path.cjs')
  * Minimal inline source transforms to satisfy SES requirements.
  *
  * Replicates the behaviour of `lavamoat-core`'s `applySourceTransforms`:
+ *
  * 1. Evade HTML comment detection: `<!--` → `< ! --`, `-->` → `-- >`
  * 2. Evade dynamic-import detection: `import(` → `__import__(`
  * 3. Convert direct-eval: `eval(` → `(0,eval)(`
@@ -37,9 +38,15 @@ const { packageNameForPath } = require('./package-name-for-path.cjs')
  */
 function applySourceTransforms(source) {
   // 1. Evade HTML comments
-  source = source.replace(/<!--/g, '< ! --').replace(/-->/g, '-- >')
+  source = source
+    .replace(/<!--/g, '< ! --')
+    .replace(/-->/g, '-- >')
+    .replace(/--!>/g, '-- ! >')
   // 2. Evade import expressions
-  source = source.replace(/(^|[^.]|\.\.\.)\bimport(\s*(?:\(|\/[/*]))/g, '$1__import__$2')
+  source = source.replace(
+    /(^|[^.]|\.\.\.)\bimport(\s*(?:\(|\/[/*]))/g,
+    '$1__import__$2'
+  )
   // 3. Direct eval
   source = source.replace(/\beval(\s*\()/g, '(0,eval)$1')
   return source
