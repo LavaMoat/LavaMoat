@@ -7,7 +7,6 @@
     },
     "keccak": {
       "globals": {
-        "Buffer.alloc": true,
         "Buffer.from": true,
         "Buffer.isBuffer": true,
         "__dirname": true
