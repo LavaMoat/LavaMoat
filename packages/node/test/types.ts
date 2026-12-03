@@ -1,8 +1,7 @@
 import type { LavaMoatPolicy } from '@lavamoat/types'
+import type { Scenario } from '@lavamoat/core/scenarios'
+import type { LavaMoatScuttleOpts } from '@lavamoat/core/scuttle'
 import type { ExecutionContext } from 'ava'
-import type { LavaMoatScuttleOpts } from 'lavamoat-core'
-import { type NormalizedScenario } from 'lavamoat-core/test/scenario.js'
-import type { NestedDirectoryJSON } from 'memfs'
 import type { ExecFileException } from 'node:child_process'
 import type { Merge, RequireAtLeastOne, Simplify } from 'type-fest'
 import type {
@@ -14,8 +13,9 @@ import type {
 export interface RunnerWorkerData {
   entryPath: string
   policy: LavaMoatPolicy
-  vol: NestedDirectoryJSON
-  scuttleGlobalThis: LavaMoatScuttleOpts
+  setupPath?: string
+  scuttleGlobalThis?: LavaMoatScuttleOpts
+  globalThisRefs?: string[]
 }
 
 export type TestCLIExpectationFn<Ctx = unknown> = (
@@ -144,16 +144,19 @@ export interface Fixture {
 }
 
 /**
- * A scenario running under `@lavamoat/node`
+ * A scenario running under `@lavamoat/node`.
+ *
+ * Extends the platform-agnostic {@link Scenario} from `@lavamoat/core` with a
+ * flag that marks scenarios known to be incompatible with the `@lavamoat/node`
+ * execution pipeline.
  */
-export type LavaMoatNodeScenario = NormalizedScenario & {
+export type LavaMoatNodeScenario = Scenario & {
   /**
-   * Whether the scenario should fail because it is incompatible with
-   * `@lavamoat/node`.
+   * When `true`, the scenario is expected to fail because it is incompatible
+   * with `@lavamoat/node` (registered via `test.failing`).
    *
-   * Used to suppress output during expected test failures. This does _not_ mean
-   * the same thing as {@link LavaMoatNodeScenario.expectedFailure} (whatever
-   * that means).
+   * This is distinct from a scenario that is _expected to throw_ as part of its
+   * normal execution (`scenario.expect.error`).
    */
   expectedLavaMoatNodeFailure?: boolean
 }

@@ -4,8 +4,8 @@
  * @packageDocumentation
  */
 
-import { endowmentsToolkit } from 'lavamoat-core'
-import { scuttle } from 'lavamoat-core/src/scuttle.js'
+import { endowmentsToolkit } from '@lavamoat/core/endowments-toolkit'
+import { scuttle } from '@lavamoat/core/scuttle'
 import {
   DEFAULT_TRUST_ROOT_COMPARTMENT,
   ENDO_POLICY_ITEM_ROOT,
@@ -74,7 +74,7 @@ export const makeAttenuators = ({
       knownWritableFields,
     })
 
-  /** @type {object} */
+  /** @type {Record<PropertyKey, unknown>} */
   let rootCompartmentGlobalThis
 
   /**
@@ -127,7 +127,7 @@ export const makeAttenuators = ({
           'globalThis',
           'global',
         ])
-        scuttle(originalGlobalThis, scuttleGlobalThis)
+        scuttle(/** @type {Record<PropertyKey, unknown>} */ (originalGlobalThis), scuttleGlobalThis)
       } else {
         if (!rootCompartmentGlobalThis) {
           if (trustRoot) {
@@ -140,7 +140,7 @@ export const makeAttenuators = ({
             'globalThis',
             'global',
           ])
-          scuttle(originalGlobalThis, {
+          scuttle(/** @type {Record<PropertyKey, unknown>} */ (originalGlobalThis), {
             ...scuttleGlobalThis,
             enabled: !!scuttleGlobalThis.enabled,
           })
