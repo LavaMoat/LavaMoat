@@ -36,7 +36,7 @@
 
 import { createParsers } from '@endo/parser-pipeline'
 import { log as defaultLog } from '../log.js'
-import { DEFAULT_GLOBAL_THIS_REFS, MODULE_REFS } from 'lavamoat-core'
+import { DEFAULT_GLOBAL_THIS_REFS, MODULE_REFS } from '@lavamoat/core'
 import { utils as tofuUtils } from 'lavamoat-tofu'
 import {
   ALL_BUILTIN_MODULES,

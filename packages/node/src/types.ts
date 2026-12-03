@@ -20,7 +20,8 @@ import type {
   UrlInterface,
 } from '@endo/compartment-mapper'
 import type { LavaMoatPolicy, Resources } from '@lavamoat/types'
-import type { IsBuiltinFn, LavaMoatScuttleOpts } from 'lavamoat-core'
+import type { IsBuiltinFn } from '@lavamoat/core'
+import type { LavaMoatScuttleOpts } from '@lavamoat/core/scuttle'
 import type { Loggerr } from 'loggerr'
 import type nodeFs from 'node:fs'
 import type { PathLike, Stats } from 'node:fs'
