@@ -5,8 +5,7 @@
  * @packageDocumentation
  */
 
-import { endowmentsToolkit } from 'lavamoat-core'
-const wrapFunctionConstructor = endowmentsToolkit.defaultCreateFunctionWrapper
+import { defaultCreateFunctionWrapper as wrapFunctionConstructor } from '@lavamoat/core/endowments-toolkit'
 
 /**
  * @import {CompartmentOptions} from 'ses'
