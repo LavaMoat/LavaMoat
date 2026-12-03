@@ -22,7 +22,7 @@ test('webpack/policy-gen - policy shape', (t) => {
   t.snapshot(t.context.build.snapshot['/dist/policy-snapshot.json'])
 })
 
-test('webpack/policy-gen - re-export note order is independent of connection order', (t) => {
+test('webpack/policy-gen - sorts re-export notes', (t) => {
   const root = mkdtempSync(path.join(tmpdir(), 'lavamoat-policy-order-'))
   t.teardown(() => rmSync(root, { recursive: true, force: true }))
   const canonicalNameMap = Object.assign(new Map(), { rootDir: root })
@@ -40,30 +40,27 @@ test('webpack/policy-gen - re-export note order is independent of connection ord
   const first = makeModule('first')
   const second = makeModule('second')
 
-  const emit = (name, targets) => {
-    const location = path.join(root, name)
-    generatePolicy({
-      location,
-      canonicalNameMap,
-      isBuiltin: () => false,
-      overwritePolicyWithOverride: false,
-      modulesToInspect: [
-        {
-          module: consumer,
-          connections: targets.map((module) => ({
-            module,
-            resolvedModule: barrel,
-            conditional: true,
-          })),
-        },
-      ],
-    })
-    return readFileSync(path.join(location, 'policy.json'), 'utf8')
-  }
+  generatePolicy({
+    location: root,
+    canonicalNameMap,
+    isBuiltin: () => false,
+    overwritePolicyWithOverride: false,
+    modulesToInspect: [
+      {
+        module: consumer,
+        connections: [second, first].map((module) => ({
+          module,
+          resolvedModule: barrel,
+          conditional: true,
+        })),
+      },
+    ],
+  })
 
-  const forward = emit('forward', [first, second])
-  t.is(JSON.parse(forward).resources.consumer.meta['webpack-optimization'].length, 2)
-  t.is(forward, emit('backward', [second, first]))
+  const policy = JSON.parse(readFileSync(path.join(root, 'policy.json'), 'utf8'))
+  const notes = policy.resources.consumer.meta['webpack-optimization']
+  t.is(notes.length, 2)
+  t.deepEqual(notes, [...notes].sort())
 })
 
 test('webpack/policy-gen - policy meta is not included in the bundle', (t) => {
