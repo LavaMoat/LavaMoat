@@ -16,7 +16,7 @@
 
 import './preamble.js'
 
-import { jsonStringifySortedPolicy } from 'lavamoat-core'
+import { jsonStringifySortedPolicy } from '@lavamoat/core'
 import fs from 'node:fs'
 import path from 'node:path'
 import terminalLink from 'terminal-link'
@@ -37,7 +37,7 @@ import { availableParallelism } from 'node:os'
 
 /**
  * @import {LavaMoatPolicy} from '@lavamoat/types'
- * @import {LavaMoatScuttleOpts} from 'lavamoat-core'
+ * @import {LavaMoatScuttleOpts} from '@lavamoat/core/scuttle'
  * @import {PackageJson} from 'type-fest'
  */
 

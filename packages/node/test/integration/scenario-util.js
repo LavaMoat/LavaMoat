@@ -1,31 +1,33 @@
-import { mergePolicy } from 'lavamoat-core'
-import util from 'node:util'
-// @ts-expect-error - needs types
-import { prepareScenarioOnDisk } from 'lavamoat-core/test/util.js'
-import { memfs } from 'memfs'
+/**
+ * Scenario runner factory for `@lavamoat/node` integration tests.
+ *
+ * Creates a {@link PlatformRunScenario} that:
+ *
+ * 1. Spawns a Worker thread (`./scenario-runner.js`) with the scenario's on-disk
+ *    paths and policy passed as `workerData`.
+ * 2. Collects stdout / stderr from the Worker.
+ * 3. Returns the JSON-parsed stdout on success, or throws on failure.
+ *
+ * @packageDocumentation
+ */
+
+import { parseScenarioOutput } from '@lavamoat/core/scenarios'
 import { once } from 'node:events'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import util from 'node:util'
 import { Worker } from 'node:worker_threads'
-import {
-  DEFAULT_POLICY_FILENAME,
-  DEFAULT_POLICY_OVERRIDE_FILENAME,
-} from '../../src/constants.js'
 import { log as fallbackLog } from '../../src/log.js'
 
 /**
- * @import {ReadFn} from '@endo/compartment-mapper'
- * @import {LavaMoatPolicy} from '@lavamoat/types'
- * @import {PlatformRunScenario} from 'lavamoat-core/test/util.js'
- * @import {Volume} from 'memfs'
- * @import {LavaMoatEndoPolicy} from '../../src/types.js'
+ * @import {PlatformRunScenario} from '@lavamoat/core/scenarios'
  * @import {LavaMoatNodeScenario} from '../types.js'
  */
 
 export const FAILING_SCENARIO_TAG = '[incompatible platform]'
 
 /**
- * Path to `./runner.js`
+ * Absolute path to the Worker module.
  */
 const RUNNER_MODULE_PATH = (
   process.env.WALLABY_PROJECT_DIR
@@ -35,7 +37,7 @@ const RUNNER_MODULE_PATH = (
           'packages',
           'node',
           'test',
-          'unit',
+          'integration',
           'scenario-runner.js'
         )
       )
@@ -43,190 +45,77 @@ const RUNNER_MODULE_PATH = (
 ).pathname
 
 /**
- * Dumps a bunch of information about an error and the virtual FS volume.
- * Optionally, policies
+ * Collect the full output from a readable stream.
+ *
+ * @param {NodeJS.ReadableStream} stream
+ * @returns {Promise<string>}
+ */
+function collectStream(stream) {
+  /** @type {Buffer[]} */
+  const chunks = []
+  return new Promise((resolve, reject) => {
+    stream
+      .on('data', (chunk) => chunks.push(Buffer.from(chunk)))
+      .on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
+      .on('error', reject)
+  })
+}
+
+/**
+ * Dump debugging information when a scenario worker unexpectedly fails.
  *
  * @param {unknown} err
- * @param {Volume} vol
  * @param {object} options
- * @param {LavaMoatPolicy} [options.lavamoatPolicy]
- * @param {LavaMoatEndoPolicy} [options.endoPolicy]
- * @param {(...args: any) => void} [options.log]
+ * @param {(...args: any[]) => void} [options.log]
  */
-function dumpError(
-  err,
-  vol,
-  { lavamoatPolicy, endoPolicy, log = fallbackLog.error.bind(fallbackLog) } = {}
-) {
+function dumpError(err, { log = fallbackLog.error.bind(fallbackLog) } = {}) {
   log()
   log(util.inspect(err, { depth: null }))
-  if (endoPolicy) {
-    log('Endo policy:')
-    log(util.inspect(endoPolicy, { depth: null }))
-  }
-  if (lavamoatPolicy) {
-    log('Lavamoat policy:')
-    log(util.inspect(lavamoatPolicy, { depth: null }))
-  }
-  log('Filesystem:')
-  log(vol.toTree())
   log()
 }
 
 /**
- * Reads a policy and policy overrides using a `ReadFn`, then merges the result.
- *
- * @param {ReadFn} readPower - File read power
- * @param {string} policyDir - Path to the policy directory. If relative, will
- *   be resolved to cwd
- * @returns {Promise<LavaMoatPolicy>}
- * @todo Make the stuff in `lavamoat-core`'s `loadPolicy` accept a `readPower`,
- *   and get rid of this.
- */
-async function readPolicy(readPower, policyDir) {
-  /** @type {LavaMoatPolicy | undefined} */
-  let policy
-
-  const results = await Promise.all(
-    [DEFAULT_POLICY_FILENAME, DEFAULT_POLICY_OVERRIDE_FILENAME].map(
-      (filename) =>
-        readPower(path.resolve(policyDir, filename))
-          .then((bytes) => JSON.parse(`${bytes}`))
-          .catch((err) => {
-            if (err.code !== 'ENOENT') {
-              throw err
-            }
-            return undefined
-          })
-    )
-  )
-  policy = results[0]
-  const policyOverrides = results[1]
-  if (!policy) {
-    throw new Error(`LavaMoat - policy not found in ${policyDir}`)
-  }
-
-  if (policyOverrides) {
-    policy = mergePolicy(policy, policyOverrides)
-  }
-
-  return policy
-}
-
-/**
- * @param {NodeJS.ReadableStream} stdout
- * @param {NodeJS.ReadableStream} stderr
- * @returns {Promise<[stdout: string, stderr: string]>}
- */
-async function trapOutput(stdout, stderr) {
-  /** @type {Buffer[]} */
-  const stdoutChunks = []
-  /** @type {Buffer[]} */
-  const stderrChunks = []
-
-  return Promise.all([
-    new Promise((resolve, reject) => {
-      stdout
-        .on('data', (chunk) => {
-          stdoutChunks.push(Buffer.from(chunk))
-        })
-        .on('end', () => {
-          resolve(Buffer.concat(stdoutChunks).toString('utf8'))
-        })
-        .on('error', reject)
-    }),
-    new Promise((resolve, reject) => {
-      stderr
-        .on('data', (chunk) => {
-          stderrChunks.push(Buffer.from(chunk))
-        })
-        .on('end', () => {
-          resolve(Buffer.concat(stderrChunks).toString('utf8'))
-        })
-        .on('error', reject)
-    }),
-  ])
-}
-
-/**
- * Bootstraps the scenario runner.
- *
- * Return value should be provided to `lavamoat-core`'s `runAndTestScenario`
+ * Returns a {@link PlatformRunScenario} that runs a scenario through
+ * `@lavamoat/node`'s execution pipeline in a Worker thread.
  *
  * @template [Result=unknown] Default is `unknown`
- * @param {(...args: any) => void} log Logger
+ * @param {(...args: any[]) => void} [log] Logger used for diagnostics on
+ *   failure
  * @returns {PlatformRunScenario<Result>}
  */
 export function createScenarioRunner(log = fallbackLog.error.bind(console)) {
   /**
-   * Runs a scenario from `lavamoat-core`.
-   *
-   * The idea here is to establish feature-compatibility with `lavamoat-node`.
-   *
-   * @remarks
-   * The runner in e.g., `lavamoat-node` spawns a child process for each
-   * scenario; I don't feel that is necessary for our purposes. It _is_ useful
-   * and necessary to test the CLI, but I'm not convinced there's added value in
-   * doing so for _every scenario_.
    * @param {{ scenario: LavaMoatNodeScenario }} opts
-   * @returns {Promise<Result>} Result of the stdout of the scenario parsed as
-   *   JSON
-   * @todo Scenario needs a type definition
+   * @returns {Promise<Result>}
    */
   return async ({ scenario }) => {
-    const { fs, vol } = memfs()
-
-    const readFile = /** @type {ReadFn} */ (fs.promises.readFile)
-
-    /** @type {string} */
-    let projectDir
-    /** @type {string} */
-    let policyDir
-
-    // for eslint
-    await Promise.resolve()
-
-    try {
-      ;({ projectDir, policyDir } = await prepareScenarioOnDisk({
-        fs: fs.promises,
-        scenario,
-        policyName: 'lavamoat-node',
-      }))
-    } catch (e) {
-      dumpError(e, vol, { log })
-      throw e
-    }
-
-    /** @type {LavaMoatPolicy} */
-    let lavamoatPolicy
-    try {
-      lavamoatPolicy = await readPolicy(readFile, policyDir)
-    } catch (err) {
-      dumpError(err, vol, { log })
-      throw err
-    }
-
     /** @type {string} */
     let stdout
     /** @type {string} */
     let stderr
-    /** @type {ReturnType<typeof trapOutput> | undefined} */
+    /** @type {ReturnType<typeof Promise.all<[string, string]>> | undefined} */
     let outputPromise
 
     try {
-      const entryPath = path.join(projectDir, scenario.entries[0])
       const worker = new Worker(RUNNER_MODULE_PATH, {
         stdout: true,
         stderr: true,
         workerData: {
-          scuttleGlobalThis: scenario?.opts?.scuttleGlobalThis,
-          entryPath,
-          policy: lavamoatPolicy,
-          vol: vol.toJSON(),
+          entryPath: scenario.entryPath,
+          policy: scenario.policy,
+          setupPath: scenario.setupPath,
+          scuttleGlobalThis: scenario.scuttleGlobalThis,
+          globalThisRefs: scenario.globalThisRefs,
         },
       })
-      outputPromise = trapOutput(worker.stdout, worker.stderr)
+
+      outputPromise = Promise.all([
+        collectStream(worker.stdout),
+        collectStream(worker.stderr),
+      ])
+
       const [code] = await once(worker, 'exit')
+
       if (code !== 0) {
         try {
           ;[stdout, stderr] = await outputPromise
@@ -234,34 +123,27 @@ export function createScenarioRunner(log = fallbackLog.error.bind(console)) {
           stdout = ''
           stderr = ''
         }
-        let msg = `Worker exited with code ${code} trying to run scenario ${scenario.name ?? '(unknown)'}`
-        if (stderr) {
-          msg += '\nSTDERR:\n' + stderr
-        }
-        if (stdout) {
-          msg += '\n\nSTDOUT:\n' + stdout
-        }
+        let msg = `Worker exited with code ${code} trying to run scenario "${scenario.name ?? '(unknown)'}"`
+        if (stderr) msg += '\nSTDERR:\n' + stderr
+        if (stdout) msg += '\n\nSTDOUT:\n' + stdout
         throw new Error(msg)
       }
+
       ;[stdout, stderr] = await outputPromise
     } catch (err) {
-      if (!scenario.expectedFailure && !scenario.expectedLavaMoatNodeFailure) {
-        dumpError(err, vol, { lavamoatPolicy, log })
+      if (!scenario.expectedLavaMoatNodeFailure) {
+        dumpError(err, { log })
       }
       throw err
     } finally {
-      // TODO use AbortController
       outputPromise?.catch(() => {})
     }
 
-    // nothing should output to stderr. except a debugger
+    // Nothing should write to stderr during a passing scenario (except a debugger).
     if (stderr && stderr.trim() !== 'Debugger attached.') {
-      throw new Error(`Unexpected output in standard err: \n${stderr}`)
+      throw new Error(`Unexpected output on stderr:\n${stderr}`)
     }
-    try {
-      return JSON.parse(stdout)
-    } catch {
-      throw new Error(`Unexpected output in standard out: \n${stdout}`)
-    }
+
+    return /** @type {Result} */ (parseScenarioOutput(stdout))
   }
 }

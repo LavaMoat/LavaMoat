@@ -1,16 +1,13 @@
 {
   "compilerOptions": {
     "module": "NodeNext",
-    "paths": {
-      "lavamoat-core": ["../../lavamoat-core/types/src/types.d.ts"]
-    },
     "rootDir": "..",
     "strict": true,
     "target": "esnext"
   },
   "exclude": ["unit/fixture", "e2e/fixture"],
   "extends": "../../../.config/tsconfig.test.json",
-  "include": ["**/*.js", "**/*.ts", "stubs.d.ts"],
+  "include": ["**/*.js", "**/*.ts"],
   "references": [
     {
       "path": "../src/tsconfig.json"

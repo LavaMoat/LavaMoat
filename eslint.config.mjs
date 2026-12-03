@@ -99,7 +99,7 @@ const typedJsRules = {
  */
 const typedPackageConfigs = (pkg, { dirs = ['src', 'test'] } = {}) => {
   const dirGlob = dirs.length === 1 ? dirs[0] : `{${dirs.join(',')}}`
-  const tsFiles = [`packages/${pkg}/${dirGlob}/**/*.ts`]
+  const tsFiles = [`packages/${pkg}/${dirGlob}/**/*.{ts,cts}`]
   const jsFiles = [`packages/${pkg}/${dirGlob}/**/*.js`]
 
   return [
@@ -301,7 +301,7 @@ export default defineConfig(
   //    type-aware rules in section 5.
   // ---------------------------------------------------------------------------
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,cts}'],
     languageOptions: {
       parser: tseslint.parser,
       sourceType: 'module',
@@ -355,7 +355,7 @@ export default defineConfig(
     ignores: ['packages/core/scenarios/**'],
   },
   {
-    files: ['packages/core/{src,test}/**/*.ts'],
+    files: ['packages/core/{src,test}/**/*.{ts,cts}'],
     languageOptions: {
       globals: {
         Compartment: 'readonly',
