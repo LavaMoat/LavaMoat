@@ -85,7 +85,7 @@
     "@babel/types": "$@babel/types",
     "@endo/compartment-mapper": "$@endo/compartment-mapper",
     "@types/node": "$@types/node",
-    "cross-spawn": "7.0.6",
+    "cross-spawn": "7.1.1",
     "ses": "$ses",
     "type-fest": "$type-fest",
     "util": "0.12.5"
