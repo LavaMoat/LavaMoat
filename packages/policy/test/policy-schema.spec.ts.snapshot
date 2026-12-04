@@ -1,0 +1,3 @@
+exports[`schemas > custom errors > lavaMoatPolicySchema > returns a custom error 1`] = `
+"✖ \\"resources\\" contains invalid key; must be a canonical name: one or more package names delimited by \\">\\" (or string literal \\"$root$\\")\\n  → at resources[\\"not a canonical name!\\"]\\n✖ Resource policy contains unrecognized key: \\"bar\\"\\n  → at resources.foo\\n✖ Package policy contains invalid key; must be a canonical name: one or more package names delimited by \\">\\" (or string literal \\"$root$\\")\\n  → at resources.foo.packages[\\"also not a canonical name!\\"]"
+`;

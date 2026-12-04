@@ -14,7 +14,7 @@
     "npm": ">=10.9.0"
   },
   "scripts": {
-    "build": "npm run --workspaces --if-present build && npm run build:types",
+    "build": "npm run build:types && npm run --workspaces --if-present build",
     "build:types": "tsc -b",
     "changeset": "changeset",
     "changeset:tag": "changeset git-tag",
@@ -28,7 +28,7 @@
     "lint:fix": "eslint . --fix",
     "lint:lockfile": "node scripts/lint-lockfile.js",
     "lint:staged": "lint-staged --config ./.config/lint-staged.config.js",
-    "rebuild": "npm run --workspaces --if-present rebuild && npm run rebuild:types",
+    "rebuild": "npm run rebuild:types && npm run --workspaces --if-present rebuild",
     "rebuild:types": "npm run clean:types && npm run build:types",
     "release": "npm run release:rebuild && npm run release:publish --newPkg=${npm_config_newpkg}",
     "release:dry-run": "laverna --dryRun --newPkg=${npm_config_newpkg}",
