@@ -204,6 +204,7 @@ module.exports = {
       if (!policy.resources[packageName]) {
         return
       }
+      packageMeta[REEXPORT_WARNING_KEY].sort()
       policy.resources[packageName].meta = packageMeta
     })
     const overriddenPolicy = applyOverride(policy);
