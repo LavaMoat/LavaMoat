@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+
+### Patch Changes
+
+- [#2165](https://github.com/LavaMoat/LavaMoat/pull/2165) [`43e2f66`](https://github.com/LavaMoat/LavaMoat/commit/43e2f66b42525e07ffc3b2561470019b65c00b7e) Thanks [@lyn1dev](https://github.com/lyn1dev)! - Default workflow scanning directory to `.github/workflows` to prevent false positive errors on non-workflow YAML files in `.github`
+
 ## [1.0.4](https://github.com/LavaMoat/LavaMoat/compare/git-safe-dependencies-v1.0.3...git-safe-dependencies-v1.0.4) (2026-11-16)
 
 
