@@ -29,7 +29,7 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: npm
-    - name: Install npm@next-11
+    - name: Install npm@11
       run: npm install -g npm@next-11 # zizmor: ignore[adhoc-packages]
       shell: ${{ inputs.shell }}
     - name: Install dependencies
