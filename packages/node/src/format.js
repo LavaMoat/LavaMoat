@@ -44,6 +44,25 @@ export const colorSplit = (
     .join(delimiterColor(delimiter))
 
 /**
+ * Returns `true` if the path _begins_ with a `.` or `..` segment (e.g.,
+ * `./foo`, `../foo`, or `./../foo`), meaning it is already unambiguously
+ * relative and needs no `./` prefix.
+ *
+ * A segment merely _starting_ with dots (e.g., `..foo`) does not count.
+ *
+ * @param {string} filepath Path to test
+ * @param {Pick<typeof nodePath, 'sep'>} [pathModule] Path implementation
+ *   (defaults to the current platform's); a Windows implementation also accepts
+ *   `/` as a separator
+ * @returns {boolean}
+ */
+export const isExplicitlyRelative = (filepath, pathModule = nodePath) => {
+  const sep = pathModule.sep.replace('\\', '\\\\')
+  const EXPLICIT_RELATIVE = new RegExp(`^\\.{1,2}(?:${sep}|/|$)`)
+  return EXPLICIT_RELATIVE.test(filepath)
+}
+
+/**
  * Given a filepath, displays it as relative or absolute depending on which is
  * fewer characters. Ergo, the "human-readable" path.
  *
@@ -62,7 +81,7 @@ export const hrPath = (filepath, colorOnly) => {
     if (nodePath.isAbsolute(filepath)) {
       const relativePath = nodePath.relative(process.cwd(), filepath)
       if (relativePath.length < filepath.length) {
-        filepath = relativePath.startsWith('..')
+        filepath = isExplicitlyRelative(relativePath)
           ? relativePath
           : `.${nodePath.sep}${relativePath}`
       }
@@ -71,7 +90,7 @@ export const hrPath = (filepath, colorOnly) => {
       if (absolutePath.length < filepath.length) {
         filepath = absolutePath
       } else {
-        filepath = filepath.startsWith('..')
+        filepath = isExplicitlyRelative(filepath)
           ? filepath
           : `.${nodePath.sep}${filepath}`
       }
