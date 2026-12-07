@@ -1,5 +1,7 @@
 /** @typedef {import('webpack').sources.Source} Source */
 
+require('ses')
+
 const {
   sources: { ConcatSource },
 } = require('webpack')
@@ -11,6 +13,9 @@ const {
 const diag = require('./diagnostics')
 const fs = require('node:fs')
 const q = JSON.stringify
+
+// Use Function from SES to validate the wrapped source code instead of just the native Function
+const compartmentFunction = new Compartment().globalThis.Function
 
 /**
  * Flags enabling runtime features based on webpack's runtime requirements.
@@ -123,7 +128,7 @@ function validateSource(source) {
     // This used to be
     // Function(`{throw "${validityFlag}"};;` + source)()
     // but function constructor should suffice to report parsing errors
-    Function(source)
+    compartmentFunction(source)
   } catch (e) {
     diag.run(2, () => {
       fs.writeFileSync(
