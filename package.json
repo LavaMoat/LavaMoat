@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@babel/types": "7.29.7",
-    "@changesets/changelog-github": "1.0.0",
+    "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.0.1",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
