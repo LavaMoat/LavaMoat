@@ -281,6 +281,11 @@ export default defineConfig(
       'n/no-extraneous-import': 'off',
       'n/no-extraneous-require': 'off',
       'n/no-missing-require': 'off',
+
+      'ava/no-import-test-files': [
+        'error',
+        { files: ['**/*.test.{js,mjs,cjs,ts,mts,cts}'] },
+      ],
     },
   },
 
@@ -504,10 +509,27 @@ export default defineConfig(
     },
   },
 
+  // --- packages/policy ---
+  {
+    files: ['packages/policy/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+    },
+  },
+
+  // --- scripts ---
   {
     files: ['scripts/*/*.{js,mjs,cjs}'],
     rules: {
       'n/hashbang': 'off',
+    },
+  },
+
+  // always treat *.mjs as ESM
+  {
+    files: ['**/*.mjs'],
+    languageOptions: {
+      sourceType: 'module',
     },
   },
 
