@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 
-import { jsonStringifySortedPolicy, mergePolicy } from 'lavamoat-core'
+import { jsonStringifySortedPolicy, mergePolicy } from '@lavamoat/core'
 import nodeFs from 'node:fs'
 import nodePath from 'node:path'
 import * as constants from './constants.js'
