@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.2
+
+### Patch Changes
+
+- Update dependency glob to v14.0.6 [security]
+
 ## [2.1.1](https://github.com/LavaMoat/LavaMoat/compare/laverna-v2.1.0...laverna-v2.1.1) (2026-11-16)
 
 

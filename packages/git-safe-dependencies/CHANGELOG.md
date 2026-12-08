@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.5
+
+### Patch Changes
+
+- [#2165](https://github.com/LavaMoat/LavaMoat/pull/2165) [`43e2f66`](https://github.com/LavaMoat/LavaMoat/commit/43e2f66b42525e07ffc3b2561470019b65c00b7e) Thanks [@lyn1dev](https://github.com/lyn1dev)! - Default workflow scanning directory to `.github/workflows` to prevent false positive errors on non-workflow YAML files in `.github`
+
+- [#2163](https://github.com/LavaMoat/LavaMoat/pull/2163) [`c05aba2`](https://github.com/LavaMoat/LavaMoat/commit/c05aba26b5d98eb1e83ea33079f7df86e9353c21) Thanks [@naugtur](https://github.com/naugtur)! - Recognize plain SSH Git dependencies by protocol ssh:// not just git+ssh://
+
+- Update dependency glob to v14.0.6 [security]
+
 ## [1.0.4](https://github.com/LavaMoat/LavaMoat/compare/git-safe-dependencies-v1.0.3...git-safe-dependencies-v1.0.4) (2026-11-16)
 
 
