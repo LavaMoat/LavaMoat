@@ -19,20 +19,16 @@ import {
   DEFAULT_POLICY_OVERRIDE_FILENAME,
 } from './constants.js'
 import { InvalidPolicyError, NoPolicyError, WritePolicyError } from './error.js'
-import { hrCode, hrPath } from './format.js'
+import { prettifyZodError, hrCode, hrPath } from './format.js'
 import { readJsonFile } from './fs.js'
 import { log } from './log.js'
+import { hasValue, isPathLike, toAbsolutePath, toPath } from './util.js'
 import {
-  hasValue,
-  isArray,
-  isIncludeEntryByLocation,
-  isIncludeEntryByName,
-  isNonEmptyString,
-  isNonArrayObject,
-  isPathLike,
-  toAbsolutePath,
-  toPath,
-} from './util.js'
+  isLavaMoatPolicy as isPolicy,
+  validateLavaMoatPolicy,
+} from '@lavamoat/policy'
+
+export { isPolicy, validateLavaMoatPolicy }
 
 /**
  * @import {
@@ -86,16 +82,12 @@ export const readPolicy = async (
       )
     }
   }
-  try {
-    assertPolicy(allegedPolicy)
-    log.debug(`Read policy from ${hrPath(policyPath)}`)
-    return allegedPolicy
-  } catch (err) {
-    throw new InvalidPolicyError(
-      `Invalid LavaMoat policy at ${hrPath(policyPath)}; does not match expected schema`,
-      { cause: err }
-    )
-  }
+  assertPolicy(
+    allegedPolicy,
+    `Invalid LavaMoat policy at ${hrPath(policyPath)}`
+  )
+  log.debug(`Read policy from ${hrPath(policyPath)}`)
+  return allegedPolicy
 }
 
 /**
@@ -254,9 +246,7 @@ export const loadPolicies = async (
    * @type {[
    *   policy: Promise<LavaMoatPolicy> | LavaMoatPolicy,
    *   policyOverride:
-   *     | Promise<LavaMoatPolicy | undefined>
-   *     | LavaMoatPolicy
-   *     | undefined,
+   *     Promise<LavaMoatPolicy | undefined> | LavaMoatPolicy | undefined,
    * ]}
    */
   const jobs = /** @type {any} */ ([])
@@ -265,10 +255,7 @@ export const loadPolicies = async (
   } else {
     jobs.push(
       (() => {
-        assertPolicy(
-          allegedPolicy,
-          `Invalid LavaMoat policy; does not match expected schema`
-        )
+        assertPolicy(allegedPolicy)
 
         return allegedPolicy
       })()
@@ -283,10 +270,7 @@ export const loadPolicies = async (
   } else {
     jobs.push(
       (() => {
-        assertPolicy(
-          allegedPolicyOverride,
-          `Invalid LavaMoat policy overrides; does not match expected schema`
-        )
+        assertPolicy(allegedPolicyOverride)
         return allegedPolicyOverride
       })()
     )
@@ -308,17 +292,25 @@ export const loadPolicies = async (
 /**
  * Assertion for a {@link LavaMoatPolicy}
  *
+ * @privateRemarks
+ * Must be a function declaration due to TypeScript's quirks around
+ * `asserts`-style type guards.
  * @param {unknown} allegedPolicy
- * @param {string} [message] Assertion failure message
+ * @param {string} header Message to prefix the error message with
  * @returns {asserts allegedPolicy is LavaMoatPolicy}
  * @public
  */
-export const assertPolicy = (
+export function assertPolicy(
   allegedPolicy,
-  message = 'Invalid LavaMoat policy; does not match expected schema'
-) => {
-  if (!isPolicy(allegedPolicy)) {
-    throw new InvalidPolicyError(message)
+  header = 'Invalid LavaMoat Policy:'
+) {
+  const result = validateLavaMoatPolicy(allegedPolicy)
+  if (!result.success) {
+    header = header.trimEnd()
+    throw new InvalidPolicyError(
+      `${header}\n${prettifyZodError(result.error)}`,
+      { cause: result.error }
+    )
   }
 }
 
@@ -380,30 +372,6 @@ export const writePolicy = async (
 }
 
 /**
- * Type predicate for a {@link LavaMoatPolicy}
- *
- * @remarks
- * This is non-exhaustive and should eventually be replaced with a proper
- * schema.
- * @param {unknown} value Value to check
- * @returns {value is LavaMoatPolicy} Whether the value is a `LavaMoatPolicy`
- * @public
- */
-export const isPolicy = (value) =>
-  isNonArrayObject(value) &&
-  hasValue(value, 'resources') &&
-  isNonArrayObject(value.resources) &&
-  (!('root' in value) || isNonArrayObject(value.root)) &&
-  (!('include' in value) ||
-    (isArray(value.include) &&
-      value.include.every(
-        (item) =>
-          isNonEmptyString(item) ||
-          isIncludeEntryByName(item) ||
-          isIncludeEntryByLocation(item)
-      )))
-
-/**
  * Returns `true` if there is no such
  * {@link RootPolicy.usePolicy `root.usePolicy`} field.
  *
@@ -426,7 +394,7 @@ export const isTrusted = (policy) => {
  * @public
  */
 export const mergePolicies = (policyA, policyB) => ({
-  ...mergePolicy(policyA, policyB),
+  .../** @type {LavaMoatPolicy} */ (mergePolicy(policyA, policyB)),
   [constants.MERGED_POLICY_FIELD]: true,
 })
 

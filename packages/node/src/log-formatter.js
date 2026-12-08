@@ -4,64 +4,69 @@
  * @packageDocumentation
  */
 
-import util from 'node:util'
+import { inspect } from 'node:util'
 import chalk from 'chalk'
+import { chevron, fatal, hazard, info, note } from './format.js'
 
 export function createFormatter() {
   const opts = /** @type {const} */ ({
     colors: true,
     levels: {
-      emergency: 'red',
-      alert: 'red',
-      critical: 'red',
-      error: 'red',
-      warning: 'yellow',
-      notice: 'yellow',
-      info: 'cyan',
-      debug: 'cyan',
+      emergency: fatal,
+      alert: fatal,
+      critical: fatal,
+      error: fatal,
+      warning: hazard,
+      notice: hazard,
+      info: info,
+      debug: note,
     },
     errorLevels: new Set(['error', 'critical', 'alert', 'emergency']),
   })
 
   /**
    * @param {Date} _date
-   * @param {string} level
+   * @param {keyof typeof opts.levels} level
    * @param {Record<string, any>} data
    * @returns {string}
    */
   return (_date, level, data) => {
-    const color =
-      chalk[opts.levels[/** @type {keyof typeof opts.levels} */ (level)]] ||
-      chalk.white
-
-    // level formatting
-    const l =
-      color.underline(level) + Array(Math.max(8 - level.length, 0)).join(' ')
+    const prefix = opts.levels[level]
 
     /** @type {string[]} */
     let lines = data.msg.split('\n')
-    const firstLine = lines.shift() ?? ''
+    const firstLine = lines.shift()
 
     // display stack trace for errors levels
     if (opts.errorLevels.has(level) && 'err' in data && data.err?.stack) {
       // Remove multi-line message from stack
-      const stack = data.err.stack.replace(data.msg, firstLine)
-      lines = lines.concat(stack.split('\n'))
+      const stack = /** @type {string} */ (
+        data.err.stack.replace(data.msg, firstLine)
+      )
+      const stackLines = stack.split('\n')
+      const firstStackLine = /** @type {string} */ (stackLines.shift())
+      lines = [
+        ...lines,
+        '',
+        chalk.red.bold('Exception:'),
+        firstStackLine,
+        ...stackLines.map((line) => chalk.dim(line)),
+      ]
     }
 
     // dim and trim all but first line
-    lines = lines.map((s) => chalk.grey(s))
-    const finallines = [firstLine, ...lines].join('\n')
+    // lines = lines.map((s) => chalk.grey(s))
+    const finallines = [`${prefix} ${firstLine}`, ...lines].join('\n')
 
     // format details
     const details = Object.keys(data).reduce((str, key) => {
       // dont display the message or error in details
-      if (key !== 'msg' && key !== 'err') {
-        str += `\n  ${chalk.grey('-')} ${key}: ${util.inspect(data[key], { colors: true })}`
+      if (key !== 'msg' && key !== 'err' && data[key] !== undefined) {
+        str += `\n  ${chevron} ${key}: ${inspect(data[key], { colors: true })}`
       }
       return str
     }, '')
 
-    return `${l} ${chalk.grey('›')} ${finallines} ${details}\n`
+    return `${finallines} ${details}\n`
   }
 }
