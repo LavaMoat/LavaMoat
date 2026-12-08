@@ -1,0 +1,23 @@
+{
+  "resources": {
+    "cjs-shake-package": {
+      "packages": {
+        "cjs-shake-package>cjs-shake-helper": true,
+        "cjs-shake-package>cjs-shake-pure": true,
+        "cjs-shake-package>cjs-shake-reexported": true,
+        "cjs-shake-package>cjs-shake-shared": true,
+        "cjs-shake-package>cjs-shake-unused-method": true
+      }
+    },
+    "cjs-shake-package>cjs-shake-shared": {
+      "globals": {
+        "cjsShakeKeptGlobal.value": true
+      }
+    },
+    "cjs-shake-package>cjs-shake-unused-method": {
+      "globals": {
+        "cjsShakeUnusedGlobal.value": true
+      }
+    }
+  }
+}
