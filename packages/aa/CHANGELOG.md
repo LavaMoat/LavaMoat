@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.3
+
+### Patch Changes
+
+- Update dependency resolve to v1.22.14
+
 ## [5.0.2](https://github.com/LavaMoat/LavaMoat/compare/aa-v5.0.1...aa-v5.0.2) (2026-11-16)
 
 
