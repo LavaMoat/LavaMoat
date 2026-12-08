@@ -67,7 +67,48 @@ test('webpack/hack/mismatched-curlies', async (t) => {
   } catch (err) {
     t.assert(
       err.compilationErrors[0].message.startsWith('E_VALIDATION'),
-      'Expected a validation error from erapper check'
+      'Expected a validation error from wrapper check'
     )
   }
+})
+
+test('webpack/hack/dynamic-import - cannot import via eval', async (t) => {
+  const build = await scaffold({
+    ...webpackConfigDefault,
+    entry: {
+      hack5: './hack5.js',
+    },
+  })
+  t.throws(
+    () => {
+      runScriptWithSES(build.snapshot['/dist/hack5.js'], {
+        exfil: () => {
+          t.fail('Direct import should not succeed')
+        },
+      })
+    },
+    { message: /SES_IMPORT_REJECTED/ }
+  )
+})
+
+test('webpack/hack/dynamic-import - blocks direct imports', async (t) => {
+  await t.throwsAsync(
+    async () => {
+      const build = await scaffold({
+        ...webpackConfigDefault,
+        entry: {
+          hack6: './hack6.js',
+        },
+      })
+
+      runScriptWithSES(build.snapshot['/dist/hack6.js'], {
+        exfil: () => {
+          t.fail('Direct import should not succeed')
+        },
+      })
+    },
+    {
+      message: /__import__ is not a function/, // Upgrade to a less blunt evasive transform will cause this to throw SES_IMPORT_REJECTED at buildtime
+    }
+  )
 })
