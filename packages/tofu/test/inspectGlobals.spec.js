@@ -604,7 +604,38 @@ testInspect(
   }
 )
 
-testInspect.bind(test.failing)(
+testInspect(
+  'falls back to the global when the parameter is unused or missing',
+  {},
+  () => {
+    function unused(doc) {}
+    function missing() {}
+    unused(document)
+    missing(location)
+  },
+  {
+    document: 'read',
+    location: 'read',
+  }
+)
+
+testInspect(
+  'tracks multiple uses of a function parameter',
+  {},
+  () => {
+    function inspect(doc) {
+      doc.location.href
+      doc.activeElement
+    }
+    inspect(document)
+  },
+  {
+    'document.location.href': 'read',
+    'document.activeElement': 'read',
+  }
+)
+
+testInspect(
   'passing global to member-expression callee',
   {},
   () => {
@@ -619,7 +650,8 @@ testInspect.bind(test.failing)(
   {
     'console.log': 'read',
     'document.location.href': 'read',
-  }
+  },
+  test.failing
 )
 
 testInspect(
@@ -642,9 +674,8 @@ testInspect(
   }
 )
 
-function testInspect(label, opts, fn, expectedResultObj) {
-  const run = typeof this === 'function' ? this : test
-  run(label, (t) => {
+function testInspect(label, opts, fn, expectedResultObj, testFn = test) {
+  testFn(label, (t) => {
     const src = fnToCodeBlock(fn)
     const result = inspectGlobals(src, opts)
     const resultSorted = [...result.entries()].sort(sortBy(0))

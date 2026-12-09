@@ -7,6 +7,15 @@ const {
 } = require('./primordials.js')
 
 /**
+ * @import {
+ *   ArrowFunctionExpression,
+ *   CallExpression,
+ *   FunctionDeclaration,
+ *   FunctionExpression,
+ *   Identifier,
+ *   Node,
+ *   ThisExpression
+ * } from '@babel/types'
  * @import {GlobalPolicyValue} from '@lavamoat/types'
  */
 
@@ -83,18 +92,12 @@ function inspectGlobals(
         path: keyPath,
         identifierUse,
         parent,
-      } = inspectIdentifierForDirectMembershipChain(
-        name,
-        path.node,
-        /** @type {import('./inspectPrimordialAssignments').MemberLikeExpression[]} */ (
-          parents
-        )
-      )
+      } = inspectIdentifierForDirectMembershipChain(name, path.node, parents)
 
       // inspect globals passed to functions
       if (parent.type === 'CallExpression') {
         const narrowedUsages = inspectFunctionArgumentUsage(path, parent)
-        if (narrowedUsages) {
+        if (narrowedUsages.length) {
           narrowedUsages.forEach(({ keys, use }) => {
             maybeAddGlobalUsage([...keyPath, ...keys].join('.'), use)
           })
@@ -134,8 +137,8 @@ function inspectGlobals(
 
   /**
    * @param {string} variableName
-   * @param {import('@babel/types').Identifier | import('@babel/types').ThisExpression} identifierNode
-   * @param {import('./inspectPrimordialAssignments').MemberLikeExpression[]} parents
+   * @param {Node} identifierNode
+   * @param {Node[]} parents
    * @returns
    */
   function inspectIdentifierForDirectMembershipChain(
@@ -173,30 +176,32 @@ function inspectGlobals(
   /**
    * Collects keys used from a global in a function it is being passed to
    *
-   * @param {import('@babel/traverse').NodePath<
-   *   import('@babel/types').Identifier | import('@babel/types').ThisExpression
-   * >} path
-   * @param {import('@babel/types').CallExpression} callExpression
-   * @returns {{ keys: string[]; use: GlobalPolicyValue }[] | null}
+   * @param {import('@babel/traverse').NodePath<Identifier | ThisExpression>} path
+   * @param {CallExpression} callExpression
+   * @returns {{ keys: string[]; use: GlobalPolicyValue }[]}
    */
   function inspectFunctionArgumentUsage(path, callExpression) {
+    if (callExpression.callee.type !== 'Identifier') {
+      return []
+    }
     const argIndex = callExpression.arguments.indexOf(path.node)
-    if (argIndex === -1 || callExpression.callee.type !== 'Identifier') {
-      return null
+    if (argIndex === -1) {
+      return []
     }
     const bindingPath = path.scope.getBinding(callExpression.callee.name)?.path
+    if (!bindingPath) {
+      return []
+    }
     /**
      * @type {import('@babel/traverse').NodePath<
-     *       | import('@babel/types').FunctionDeclaration
-     *       | import('@babel/types').FunctionExpression
-     *       | import('@babel/types').ArrowFunctionExpression
+     *       FunctionDeclaration | FunctionExpression | ArrowFunctionExpression
      *     >
      *   | null}
      */
     let functionPath = null
-    if (bindingPath?.isFunctionDeclaration()) {
+    if (bindingPath.isFunctionDeclaration()) {
       functionPath = bindingPath
-    } else if (bindingPath?.isVariableDeclarator()) {
+    } else if (bindingPath.isVariableDeclarator()) {
       const initPath = bindingPath.get('init')
       if (
         initPath?.isFunctionExpression() ||
@@ -206,27 +211,25 @@ function inspectGlobals(
       }
     }
     if (!functionPath) {
-      return null
+      return []
     }
 
     const param = functionPath.node.params[argIndex]
     // skip parameters that arent plain identifiers
     if (param?.type !== 'Identifier') {
-      return null
+      return []
     }
     const paramReferences = functionPath.scope.getBinding(
       param.name
     )?.referencePaths
-    if (!paramReferences || paramReferences.length === 0) {
-      return null
+    if (!paramReferences?.length) {
+      return []
     }
     return paramReferences.map((ref) => {
       const { path, identifierUse } = inspectIdentifierForDirectMembershipChain(
         param.name,
-        /** @type {import('@babel/types').Identifier} */ (ref.node),
-        /** @type {import('./inspectPrimordialAssignments').MemberLikeExpression[]} */ (
-          getParents(ref)
-        )
+        ref.node,
+        getParents(ref)
       )
       return { keys: path.slice(1), use: identifierUse }
     })
