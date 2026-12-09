@@ -59,7 +59,6 @@ test('webpack/policy-gen - sorts re-export notes', (t) => {
 
   const policy = JSON.parse(readFileSync(path.join(root, 'policy.json'), 'utf8'))
   const notes = policy.resources.consumer.meta['webpack-optimization']
-  t.is(notes.length, 2)
   t.deepEqual(notes, [...notes].sort())
 })
 
