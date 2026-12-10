@@ -246,6 +246,52 @@ testInspect(
 )
 
 testInspect(
+  'typeof check does not widen narrower usage when using optional chaining',
+  {},
+  () => {
+    const nodeVersion =
+      typeof process === 'object' ? process?.versions?.node : undefined
+  },
+  {
+    'process.versions.node': 'read',
+  }
+)
+
+testInspect(
+  'typeof check does not widen narrower usage',
+  {},
+  () => {
+    const nodeVersion =
+      typeof process === 'object' ? process.versions.node : undefined
+  },
+  {
+    'process.versions.node': 'read',
+  }
+)
+
+testInspect(
+  'typeof check alone still requests the global',
+  {},
+  () => {
+    const hasProcess = typeof process === 'object'
+  },
+  {
+    process: 'read',
+  }
+)
+
+testInspect(
+  'typeof on a member chain is recorded granularly',
+  {},
+  () => {
+    const hasVersions = typeof process.versions
+  },
+  {
+    'process.versions': 'read',
+  }
+)
+
+testInspect(
   'get granular platform api',
   {},
   () => {
