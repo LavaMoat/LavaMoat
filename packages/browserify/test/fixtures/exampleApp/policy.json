@@ -6,7 +6,7 @@
     },
     "browserify>buffer": {
       "globals": {
-        "console": true
+        "console.error": true
       },
       "packages": {
         "browserify>buffer>base64-js": true,
