@@ -9,7 +9,10 @@ import { mapNodeModules } from '@endo/compartment-mapper/node-modules.js'
 import { ATTENUATORS_COMPARTMENT, ROOT_COMPARTMENT } from '../constants.js'
 import { log as defaultLog } from '../log.js'
 import { toFileURLString } from '../util.js'
-import { DEFAULT_ENDO_OPTIONS } from './options.js'
+import {
+  DEFAULT_ENDO_OPTIONS,
+  WORKSPACE_LANGUAGE_FOR_EXTENSION,
+} from './options.js'
 import { defaultReadPowers } from './power.js'
 import { findUnknownCanonicalNames } from '@endo/compartment-mapper/policy.js'
 
@@ -146,6 +149,7 @@ export const makeNodeCompartmentMap = async (
     conditions: new Set(DEFAULT_CONDITIONS),
     dev: !prodOnly,
     languageForExtension: DEFAULT_ENDO_OPTIONS.languageForExtension,
+    workspaceLanguageForExtension: WORKSPACE_LANGUAGE_FOR_EXTENSION,
     policy: endoPolicy,
     log: log.debug.bind(log),
     /**

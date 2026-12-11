@@ -1,0 +1,12 @@
+{
+  "name": "typescript-node-modules",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "ts-bin": "1.0.0",
+    "ts-dep": "1.0.0",
+    "ts-sibling": "1.0.0"
+  }
+}

@@ -19,6 +19,18 @@ const bin = fixture('bin', { entrypoint: 'lard-o-matic' })
 const basic = fixture('basic')
 const deptree = fixture('deptree')
 const dev = fixture('dev')
+const tsImportedAcrossPackages = fixture('typescript-node-modules', {
+  entrypointFilename: 'import-ts.js',
+})
+const tsImportedWithinPackage = fixture('typescript-node-modules', {
+  entrypointFilename: 'import-ts-same-package.js',
+})
+const tsMtsImportedAcrossPackages = fixture('typescript-node-modules', {
+  entrypointFilename: 'import-mts.js',
+})
+const tsSibling = fixture('typescript-node-modules', {
+  entrypointFilename: 'import-sibling.js',
+})
 const webpackish = fixture('webpackish', {
   entrypoint: 'pantspack',
   policyOverridePath: './lavamoat/node/policy-override.json',
@@ -64,6 +76,70 @@ test('basic policy generation', async (t) => {
   )
   t.is(code, undefined)
   t.snapshot(await readPolicy(policyPath))
+})
+
+/**
+ * TypeScript under `node_modules` is refused, as in Node.js. Whether Endo
+ * defers the underlying parse error depends on which package imports the file
+ * (cross-package imports are deferred), so both shapes are covered.
+ */
+for (const [title, ts, file] of /** @type {const} */ ([
+  ['imported by another package', tsImportedAcrossPackages, 'lib.ts'],
+  ['imported from within its own package', tsImportedWithinPackage, 'lib.ts'],
+  [
+    '(.mts) imported by another package',
+    tsMtsImportedAcrossPackages,
+    'lib.mts',
+  ],
+])) {
+  test(`typescript under node_modules ${title} fails generation`, async (t) => {
+    t.plan(4)
+
+    const policyPath = t.context.tempdir.join(
+      `ts-refused-${DEFAULT_POLICY_FILENAME}`
+    )
+    const { code, stderr } = await runCLI(
+      [
+        'generate',
+        ts.entrypoint,
+        '--project-root',
+        ts.dir,
+        '--policy',
+        policyPath,
+      ],
+      t,
+      { cwd: ts.dir }
+    )
+    t.is(code, 1)
+    t.regex(stderr, /Stripping types is currently unsupported/)
+    t.regex(
+      stderr,
+      new RegExp(`node_modules/ts-dep/${file.replace('.', '\\.')}`)
+    )
+    await t.throwsAsync(readPolicy(policyPath), undefined, 'no policy written')
+  })
+}
+
+test('typescript in a package outside of node_modules generates a policy', async (t) => {
+  t.plan(2)
+
+  const policyPath = t.context.tempdir.join(
+    `ts-sibling-${DEFAULT_POLICY_FILENAME}`
+  )
+  const { code } = await runCLI(
+    [
+      'generate',
+      tsSibling.entrypoint,
+      '--project-root',
+      tsSibling.dir,
+      '--policy',
+      policyPath,
+    ],
+    t,
+    { cwd: tsSibling.dir }
+  )
+  t.is(code, undefined)
+  t.true(isPolicy(await readPolicy(policyPath)))
 })
 
 test('additionalLocations support', async (t) => {
