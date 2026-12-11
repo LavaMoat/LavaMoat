@@ -56,7 +56,7 @@
   },
   "dependencies": {
     "@babel/parser": "7.29.7",
-    "@endo/compartment-mapper": "2.4.0",
+    "@endo/compartment-mapper": "2.4.1",
     "@endo/evasive-transform": "2.3.1",
     "@endo/parser-pipeline": "0.1.0",
     "@lavamoat/types": "^2.0.1",
@@ -65,7 +65,7 @@
     "lavamoat-core": "^19.0.2",
     "lavamoat-tofu": "^9.1.1",
     "loggerr": "4.2.0",
-    "ses": "2.3.0",
+    "ses": "2.4.1",
     "terminal-link": "3.0.0",
     "type-fest": "4.41.0",
     "yargs": "18.0.0"
