@@ -1,0 +1,8 @@
+{
+  "resources": {
+    "ts-bin": {}
+  },
+  "root": {
+    "usePolicy": "ts-bin"
+  }
+}

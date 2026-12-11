@@ -33,7 +33,6 @@ import { isArray } from '../util.js'
  * @import {
  *   BinaryExpression,
  *   Comment,
- *   Identifier,
  *   StringLiteral
  * } from '@babel/types'
  * @import {VisitorPass} from '@endo/parser-pipeline'
@@ -90,7 +89,7 @@ const splitStringForSes = (value) => {
   while ((m = SES_DIRECT_EVAL_LOCATE_RE.exec(value)) !== null) {
     // m.index points at the prefix char (or start-of-string when m[1] is '').
     // The 'e' of 'eval' sits one prefix-length further in; cut just after it.
-    splitPoints.push(m.index + m[1].length + 1)
+    splitPoints.push(m.index + /** @type {string} */ (m[1]).length + 1)
     // Defensive: zero-width matches shouldn't be possible here, but guard
     // against the engine getting stuck if the regex ever changes.
     if (m.index === SES_DIRECT_EVAL_LOCATE_RE.lastIndex) {
@@ -121,13 +120,13 @@ const splitStringForSes = (value) => {
  */
 const buildStringConcatExpression = (parts) => {
   /** @type {StringLiteral | BinaryExpression} */
-  let expr = { type: 'StringLiteral', value: parts[0] }
+  let expr = { type: 'StringLiteral', value: /** @type {string} */ (parts[0]) }
   for (let i = 1; i < parts.length; i += 1) {
     expr = {
       type: 'BinaryExpression',
       operator: '+',
       left: expr,
-      right: { type: 'StringLiteral', value: parts[i] },
+      right: { type: 'StringLiteral', value: /** @type {string} */ (parts[i]) },
     }
   }
   return expr

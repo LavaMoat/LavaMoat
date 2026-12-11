@@ -6,6 +6,7 @@ import { isPolicy, readPolicy } from '../../src/policy-util.js'
 import { fixtureFinder } from '../test-util.js'
 import { createCLIMacros } from './cli-macros.js'
 import { makeTempdir, runCLI } from './cli-util.js'
+import { ErrorCodes } from '../../src/error-code.js'
 
 const fixture = fixtureFinder(import.meta.url)
 
@@ -21,6 +22,29 @@ const missingFromDisk = fixture('missing-from-disk')
 const missingFromDescriptors = fixture('missing-from-descriptors')
 const circularRootDep = fixture('circular-root-dep')
 const webpackish = fixture('webpackish', { entrypoint: 'pantspack' })
+const typescript = fixture('typescript', { entrypoint: 'index.ts' })
+const tsNodeModules = {
+  /** Imports a `.ts` file from a dependency under `node_modules` */
+  importTs: fixture('typescript-node-modules', {
+    entrypointFilename: 'import-ts.js',
+  }),
+  /** Imports a `.mts` file from a dependency under `node_modules` */
+  importMts: fixture('typescript-node-modules', {
+    entrypointFilename: 'import-mts.js',
+  }),
+  /**
+   * Imports a `.ts` file from a symlinked package which is _not_ really under
+   * `node_modules`
+   */
+  importSibling: fixture('typescript-node-modules', {
+    entrypointFilename: 'import-sibling.js',
+  }),
+  /** Entry point is a `.ts` bin script of an untrusted root under `node_modules` */
+  untrustedRoot: fixture('typescript-node-modules', {
+    entrypoint: 'ts-bin',
+    policyPath: 'lavamoat/node/policy-untrusted.json',
+  }),
+}
 
 const { testCLI } = createCLIMacros(test)
 
@@ -134,6 +158,80 @@ test(
   testCLI,
   ['run', circularRootDep.entrypoint, '--project-root', circularRootDep.dir],
   'child-pkg got: helper from root'
+)
+
+test(
+  'typescript entry point',
+  testCLI,
+  ['run', typescript.entrypoint, '--project-root', typescript.dir],
+  'hello world'
+)
+
+test(
+  'typescript: .ts file in a dependency under node_modules is refused',
+  testCLI,
+  [
+    'run',
+    tsNodeModules.importTs.entrypoint,
+    '--project-root',
+    tsNodeModules.importTs.dir,
+  ],
+  async (t, { code, stderr, stdout }) => {
+    t.plan(3)
+    t.is(code, 1)
+    t.is(stdout, '')
+    t.regex(stderr, new RegExp(ErrorCodes.UnsupportedTypeStripping))
+  }
+)
+
+test(
+  'typescript: .mts file in a dependency under node_modules is refused',
+  testCLI,
+  [
+    'run',
+    tsNodeModules.importMts.entrypoint,
+    '--project-root',
+    tsNodeModules.importMts.dir,
+  ],
+  async (t, { code, stderr, stdout }) => {
+    t.plan(3)
+    t.is(code, 1)
+    t.is(stdout, '')
+    t.regex(stderr, new RegExp(ErrorCodes.UnsupportedTypeStripping))
+  }
+)
+
+test(
+  'typescript: untrusted root entry point under node_modules is refused',
+  testCLI,
+  [
+    'run',
+    tsNodeModules.untrustedRoot.entrypoint,
+    '--bin',
+    '--project-root',
+    tsNodeModules.untrustedRoot.dir,
+    '--policy',
+    tsNodeModules.untrustedRoot.policyPath,
+  ],
+  async (t, { code, stderr, stdout }) => {
+    t.plan(3)
+    t.is(code, 1)
+    t.is(stdout, '')
+    t.regex(stderr, new RegExp(ErrorCodes.UnsupportedTypeStripping))
+  },
+  { cwd: tsNodeModules.untrustedRoot.dir }
+)
+
+test(
+  'typescript: .ts file in a symlinked package outside of node_modules is parsed',
+  testCLI,
+  [
+    'run',
+    tsNodeModules.importSibling.entrypoint,
+    '--project-root',
+    tsNodeModules.importSibling.dir,
+  ],
+  'sibling ok'
 )
 
 test('dev deps are included by default', async (t) => {

@@ -12,6 +12,7 @@ import type {
 } from '@endo/compartment-mapper'
 import type { CanonicalName } from '@endo/compartment-mapper/import.js'
 import { type findUnknownCanonicalNames } from '@endo/compartment-mapper/policy.js'
+import type { UniformVisitorResults } from '@endo/parser-pipeline'
 import type {
   BuiltinPolicy,
   GlobalPolicy,
@@ -175,6 +176,7 @@ export type ConsumerMapNodeModulesOptions = Except<
   | 'conditions'
   | 'dev'
   | 'languageForExtension'
+  | 'workspaceLanguageForExtension'
   | 'policy'
   | 'log'
   | 'packageDataHook'
@@ -372,6 +374,17 @@ export interface PolicyGenAnalysisResults {
   /** Serialized SES-compatibility violations, or `null` if none. */
   violations: ViolationsAnalyzerResults
 }
+
+/**
+ * Visitor results produced by the policy-generation pipeline, per language.
+ *
+ * Shared by the worker-side pipeline config (which produces the results) and
+ * the main-thread `onModuleComplete` (which consumes them); every language the
+ * worker config covers must produce a single {@link PolicyGenAnalysisResults}.
+ */
+export type PolicyGenVisitorResults = UniformVisitorResults<
+  [PolicyGenAnalysisResults]
+>
 
 export interface ModuleInspectionProgressReporterOptions {
   /**

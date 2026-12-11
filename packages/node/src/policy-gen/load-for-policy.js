@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+import { fileURLToPath } from 'node:url'
 import { captureFromMap } from '@endo/compartment-mapper/capture-lite.js'
 import { compactPolicyOverride } from 'lavamoat-core'
 import { utils as tofuUtils } from 'lavamoat-tofu'
@@ -15,9 +16,13 @@ import {
   buildPreloads,
 } from '../compartment/includes.js'
 import { DEFAULT_ENDO_OPTIONS } from '../compartment/options.js'
+import {
+  makeUnsupportedTsParser,
+  UNSUPPORTED_TS_LANGUAGE,
+} from '../compartment/parse-unsupported-ts.js'
 import { defaultReadPowers } from '../compartment/power.js'
 import { DEFAULT_TRUST_ROOT_COMPARTMENT } from '../constants.js'
-import { action, hrCode, hrPath, seconds, success } from '../format.js'
+import { action, chevron, hrCode, hrPath, seconds, success } from '../format.js'
 import { log as defaultLog, Loggerr } from '../log.js'
 import { mergePolicies } from '../policy-util.js'
 import {
@@ -280,11 +285,28 @@ export const loadAndGeneratePolicy = async (
     violationsForPackage,
   })
 
+  /**
+   * `file:` URLs of TypeScript modules under `node_modules`, which we refuse to
+   * parse (as Node.js does).
+   *
+   * Endo may defer the parse error, and we never execute modules, so the error
+   * alone cannot be relied upon to fail generation; we check this after the
+   * crawl.
+   *
+   * @type {Set<string>}
+   */
+  const refusedTypeScriptModules = new Set()
+
   try {
     await captureFromMap(readPowers, packageCompartmentMap, {
       ...DEFAULT_ENDO_OPTIONS,
       parserForLanguage: {
         ...DEFAULT_ENDO_OPTIONS.parserForLanguage,
+        [UNSUPPORTED_TS_LANGUAGE]: makeUnsupportedTsParser({
+          onRefuse: (location) => {
+            refusedTypeScriptModules.add(location)
+          },
+        }),
         ...createPolicyGenParsers(inspectionResults, {
           reporter,
           modulesToInspect,
@@ -309,6 +331,16 @@ export const loadAndGeneratePolicy = async (
     reporter.reportModuleInspectionProgressEnd(
       inspectedModules,
       modulesToInspect
+    )
+  }
+
+  if (refusedTypeScriptModules.size) {
+    const files = [...refusedTypeScriptModules]
+      .sort()
+      .map((location) => `  ${chevron} ${hrPath(fileURLToPath(location))}`)
+      .join('\n')
+    throw new GenerationError(
+      `Stripping types is currently unsupported for files under ${hrPath('node_modules')}; cannot generate a Policy for ${hrPath(entrypointPath)} because it (transitively) imports ${refusedTypeScriptModules.size} ${pluralize(refusedTypeScriptModules.size, 'TypeScript module')}:\n${files}`
     )
   }
 
