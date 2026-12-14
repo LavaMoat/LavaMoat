@@ -122,8 +122,15 @@ const defaultGlobals = () => ({
   // these are necessary for webpack's runtime
   document: {},
   location: { href: 'https://localhost/' }, // necessary for webpack's runtime
-  URL,
 })
+
+// Node's vm doesn't provide a URL constructor by default.
+// URL is called by webpack runtime but not used for anything meaningful in tests. This mock will suffice.
+const URLMockCode = `
+globalThis.URL = globalThis.URL || function(url) {
+  this.href = url;
+}
+`
 
 /** @import {Context} from 'node:vm' */
 
@@ -146,9 +153,10 @@ function runScript(code, globals) {
   }
   const context = createContext({ ...defaultGlobals(), ...globals })
   context.self = context // minimal browser emulation
+
   return {
     context,
-    result: runInNewContext(code, context),
+    result: runInNewContext(`${URLMockCode};${code}`, context),
   }
 }
 exports.runScript = runScript
