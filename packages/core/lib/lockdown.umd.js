@@ -1,4 +1,4 @@
-// ses@2.3.0
+// ses@2.4.1
 (functors => options => {
   'use strict';
 
@@ -299,6 +299,9 @@
     },
     {
       tameNaNSideChannel: cell("tameNaNSideChannel"),
+    },
+    {
+      default: cell("default"),
     },
     {
       default: cell("default"),
@@ -982,9 +985,7 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      minEnablements: cells[25].minEnablements.set,
-      moderateEnablements: cells[25].moderateEnablements.set,
-      severeEnablements: cells[25].severeEnablements.set,
+      default: cells[25].default.set,
     },
     importMeta: {},
   });
@@ -992,12 +993,13 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./enablements.js", 25);
     },
     liveVar: {
     },
     onceVar: {
-      default: cells[26].default.set,
+      minEnablements: cells[26].minEnablements.set,
+      moderateEnablements: cells[26].moderateEnablements.set,
+      severeEnablements: cells[26].severeEnablements.set,
     },
     importMeta: {},
   });
@@ -1005,7 +1007,7 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./enablements.js", 26);
     },
     liveVar: {
     },
@@ -1017,24 +1019,24 @@ function observeImports(map, importName, importIndex) {
   functors[28]({
     imports(entries) {
       const map = new Map(entries);
-    },
-    liveVar: {
-    },
-    onceVar: {
-      makeEvalFunction: cells[28].makeEvalFunction.set,
-    },
-    importMeta: {},
-  });
-  functors[29]({
-    imports(entries) {
-      const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
       observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      makeFunctionConstructor: cells[29].makeFunctionConstructor.set,
+      default: cells[28].default.set,
+    },
+    importMeta: {},
+  });
+  functors[29]({
+    imports(entries) {
+      const map = new Map(entries);
+    },
+    liveVar: {
+    },
+    onceVar: {
+      makeEvalFunction: cells[29].makeEvalFunction.set,
     },
     importMeta: {},
   });
@@ -1042,17 +1044,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./make-eval-function.js", 28);
-      observeImports(map, "./make-function-constructor.js", 29);
-      observeImports(map, "./permits.js", 16);
+      observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      setGlobalObjectSymbolUnscopables: cells[30].setGlobalObjectSymbolUnscopables.set,
-      setGlobalObjectConstantProperties: cells[30].setGlobalObjectConstantProperties.set,
-      setGlobalObjectMutableProperties: cells[30].setGlobalObjectMutableProperties.set,
-      setGlobalObjectEvaluators: cells[30].setGlobalObjectEvaluators.set,
+      makeFunctionConstructor: cells[30].makeFunctionConstructor.set,
     },
     importMeta: {},
   });
@@ -1060,14 +1057,17 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./make-eval-function.js", 29);
+      observeImports(map, "./make-function-constructor.js", 30);
+      observeImports(map, "./permits.js", 16);
     },
     liveVar: {
     },
     onceVar: {
-      alwaysThrowHandler: cells[31].alwaysThrowHandler.set,
-      strictScopeTerminatorHandler: cells[31].strictScopeTerminatorHandler.set,
-      strictScopeTerminator: cells[31].strictScopeTerminator.set,
+      setGlobalObjectSymbolUnscopables: cells[31].setGlobalObjectSymbolUnscopables.set,
+      setGlobalObjectConstantProperties: cells[31].setGlobalObjectConstantProperties.set,
+      setGlobalObjectMutableProperties: cells[31].setGlobalObjectMutableProperties.set,
+      setGlobalObjectEvaluators: cells[31].setGlobalObjectEvaluators.set,
     },
     importMeta: {},
   });
@@ -1075,12 +1075,14 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./strict-scope-terminator.js", 31);
+      observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      createSloppyGlobalsScopeTerminator: cells[32].createSloppyGlobalsScopeTerminator.set,
+      alwaysThrowHandler: cells[32].alwaysThrowHandler.set,
+      strictScopeTerminatorHandler: cells[32].strictScopeTerminatorHandler.set,
+      strictScopeTerminator: cells[32].strictScopeTerminator.set,
     },
     importMeta: {},
   });
@@ -1088,12 +1090,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./strict-scope-terminator.js", 32);
     },
     liveVar: {
     },
     onceVar: {
-      makeEvalScopeKit: cells[33].makeEvalScopeKit.set,
+      createSloppyGlobalsScopeTerminator: cells[33].createSloppyGlobalsScopeTerminator.set,
     },
     importMeta: {},
   });
@@ -1101,11 +1103,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
+      observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      getSourceURL: cells[34].getSourceURL.set,
+      makeEvalScopeKit: cells[34].makeEvalScopeKit.set,
     },
     importMeta: {},
   });
@@ -1113,19 +1116,11 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./get-source-url.js", 34);
     },
     liveVar: {
     },
     onceVar: {
-      rejectHtmlComments: cells[35].rejectHtmlComments.set,
-      evadeHtmlCommentTest: cells[35].evadeHtmlCommentTest.set,
-      rejectImportExpressions: cells[35].rejectImportExpressions.set,
-      evadeImportExpressionTest: cells[35].evadeImportExpressionTest.set,
-      rejectSomeDirectEvalExpressions: cells[35].rejectSomeDirectEvalExpressions.set,
-      mandatoryTransforms: cells[35].mandatoryTransforms.set,
-      applyTransforms: cells[35].applyTransforms.set,
-      transforms: cells[35].transforms.set,
+      getSourceURL: cells[35].getSourceURL.set,
     },
     importMeta: {},
   });
@@ -1133,12 +1128,19 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
+      observeImports(map, "./get-source-url.js", 35);
     },
     liveVar: {
     },
     onceVar: {
-      isValidIdentifierName: cells[36].isValidIdentifierName.set,
-      getScopeConstants: cells[36].getScopeConstants.set,
+      rejectHtmlComments: cells[36].rejectHtmlComments.set,
+      evadeHtmlCommentTest: cells[36].evadeHtmlCommentTest.set,
+      rejectImportExpressions: cells[36].rejectImportExpressions.set,
+      evadeImportExpressionTest: cells[36].evadeImportExpressionTest.set,
+      rejectSomeDirectEvalExpressions: cells[36].rejectSomeDirectEvalExpressions.set,
+      mandatoryTransforms: cells[36].mandatoryTransforms.set,
+      applyTransforms: cells[36].applyTransforms.set,
+      transforms: cells[36].transforms.set,
     },
     importMeta: {},
   });
@@ -1146,12 +1148,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./scope-constants.js", 36);
     },
     liveVar: {
     },
     onceVar: {
-      makeEvaluate: cells[37].makeEvaluate.set,
+      isValidIdentifierName: cells[37].isValidIdentifierName.set,
+      getScopeConstants: cells[37].getScopeConstants.set,
     },
     importMeta: {},
   });
@@ -1159,17 +1161,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./strict-scope-terminator.js", 31);
-      observeImports(map, "./sloppy-globals-scope-terminator.js", 32);
-      observeImports(map, "./eval-scope.js", 33);
-      observeImports(map, "./transforms.js", 35);
-      observeImports(map, "./make-evaluate.js", 37);
-      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./scope-constants.js", 37);
     },
     liveVar: {
     },
     onceVar: {
-      makeSafeEvaluator: cells[38].makeSafeEvaluator.set,
+      makeEvaluate: cells[38].makeEvaluate.set,
     },
     importMeta: {},
   });
@@ -1177,11 +1174,17 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
+      observeImports(map, "./strict-scope-terminator.js", 32);
+      observeImports(map, "./sloppy-globals-scope-terminator.js", 33);
+      observeImports(map, "./eval-scope.js", 34);
+      observeImports(map, "./transforms.js", 36);
+      observeImports(map, "./make-evaluate.js", 38);
+      observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      tameFunctionToString: cells[39].tameFunctionToString.set,
+      makeSafeEvaluator: cells[39].makeSafeEvaluator.set,
     },
     importMeta: {},
   });
@@ -1193,7 +1196,7 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      tameDomains: cells[40].tameDomains.set,
+      tameFunctionToString: cells[40].tameFunctionToString.set,
     },
     importMeta: {},
   });
@@ -1205,27 +1208,19 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      tameModuleSource: cells[41].tameModuleSource.set,
+      tameDomains: cells[41].tameDomains.set,
     },
     importMeta: {},
   });
   functors[42]({
     imports(entries) {
       const map = new Map(entries);
-      observeImports(map, "../commons.js", 0);
+      observeImports(map, "./commons.js", 0);
     },
     liveVar: {
     },
     onceVar: {
-      consoleLevelMethods: cells[42].consoleLevelMethods.set,
-      consoleSpecialMethods: cells[42].consoleSpecialMethods.set,
-      consoleOtherMethods: cells[42].consoleOtherMethods.set,
-      sanitizeFormatData: cells[42].sanitizeFormatData.set,
-      makeLoggingConsoleKit: cells[42].makeLoggingConsoleKit.set,
-      pumpLogToConsole: cells[42].pumpLogToConsole.set,
-      makeCausalConsole: cells[42].makeCausalConsole.set,
-      defineCausalConsoleFromLogger: cells[42].defineCausalConsoleFromLogger.set,
-      filterConsole: cells[42].filterConsole.set,
+      tameModuleSource: cells[42].tameModuleSource.set,
     },
     importMeta: {},
   });
@@ -1237,7 +1232,15 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      makeRejectionHandlers: cells[43].makeRejectionHandlers.set,
+      consoleLevelMethods: cells[43].consoleLevelMethods.set,
+      consoleSpecialMethods: cells[43].consoleSpecialMethods.set,
+      consoleOtherMethods: cells[43].consoleOtherMethods.set,
+      sanitizeFormatData: cells[43].sanitizeFormatData.set,
+      makeLoggingConsoleKit: cells[43].makeLoggingConsoleKit.set,
+      pumpLogToConsole: cells[43].pumpLogToConsole.set,
+      makeCausalConsole: cells[43].makeCausalConsole.set,
+      defineCausalConsoleFromLogger: cells[43].defineCausalConsoleFromLogger.set,
+      filterConsole: cells[43].filterConsole.set,
     },
     importMeta: {},
   });
@@ -1245,14 +1248,11 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "../commons.js", 0);
-      observeImports(map, "./assert.js", 13);
-      observeImports(map, "./console.js", 42);
-      observeImports(map, "./unhandled-rejection.js", 43);
     },
     liveVar: {
     },
     onceVar: {
-      tameConsole: cells[44].tameConsole.set,
+      makeRejectionHandlers: cells[44].makeRejectionHandlers.set,
     },
     importMeta: {},
   });
@@ -1260,13 +1260,14 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "../commons.js", 0);
+      observeImports(map, "./assert.js", 13);
+      observeImports(map, "./console.js", 43);
+      observeImports(map, "./unhandled-rejection.js", 44);
     },
     liveVar: {
     },
     onceVar: {
-      filterFileName: cells[45].filterFileName.set,
-      shortenCallSiteString: cells[45].shortenCallSiteString.set,
-      tameV8ErrorConstructor: cells[45].tameV8ErrorConstructor.set,
+      tameConsole: cells[45].tameConsole.set,
     },
     importMeta: {},
   });
@@ -1274,17 +1275,31 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "../commons.js", 0);
-      observeImports(map, "../permits.js", 16);
-      observeImports(map, "./tame-v8-error-constructor.js", 45);
     },
     liveVar: {
     },
     onceVar: {
-      default: cells[46].default.set,
+      filterFileName: cells[46].filterFileName.set,
+      shortenCallSiteString: cells[46].shortenCallSiteString.set,
+      tameV8ErrorConstructor: cells[46].tameV8ErrorConstructor.set,
     },
     importMeta: {},
   });
   functors[47]({
+    imports(entries) {
+      const map = new Map(entries);
+      observeImports(map, "../commons.js", 0);
+      observeImports(map, "../permits.js", 16);
+      observeImports(map, "./tame-v8-error-constructor.js", 46);
+    },
+    liveVar: {
+    },
+    onceVar: {
+      default: cells[47].default.set,
+    },
+    importMeta: {},
+  });
+  functors[48]({
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "@endo/env-options", 3);
@@ -1294,55 +1309,39 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      makeAlias: cells[47].makeAlias.set,
-      load: cells[47].load.set,
-      loadNow: cells[47].loadNow.set,
-    },
-    importMeta: {},
-  });
-  functors[48]({
-    imports(entries) {
-      const map = new Map(entries);
-      observeImports(map, "./module-load.js", 47);
-      observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/assert.js", 13);
-    },
-    liveVar: {
-    },
-    onceVar: {
-      deferExports: cells[48].deferExports.set,
-      getDeferredExports: cells[48].getDeferredExports.set,
+      makeAlias: cells[48].makeAlias.set,
+      load: cells[48].load.set,
+      loadNow: cells[48].loadNow.set,
     },
     importMeta: {},
   });
   functors[49]({
     imports(entries) {
       const map = new Map(entries);
+      observeImports(map, "./module-load.js", 48);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./transforms.js", 35);
-      observeImports(map, "./make-safe-evaluator.js", 38);
+      observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
     },
     onceVar: {
-      provideCompartmentEvaluator: cells[49].provideCompartmentEvaluator.set,
-      compartmentEvaluate: cells[49].compartmentEvaluate.set,
+      deferExports: cells[49].deferExports.set,
+      getDeferredExports: cells[49].getDeferredExports.set,
     },
     importMeta: {},
   });
   functors[50]({
     imports(entries) {
       const map = new Map(entries);
-      observeImports(map, "./error/assert.js", 13);
-      observeImports(map, "./module-proxy.js", 48);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./compartment-evaluate.js", 49);
+      observeImports(map, "./transforms.js", 36);
+      observeImports(map, "./make-safe-evaluator.js", 39);
     },
     liveVar: {
     },
     onceVar: {
-      makeVirtualModuleInstance: cells[50].makeVirtualModuleInstance.set,
-      makeModuleInstance: cells[50].makeModuleInstance.set,
+      provideCompartmentEvaluator: cells[50].provideCompartmentEvaluator.set,
+      compartmentEvaluate: cells[50].compartmentEvaluate.set,
     },
     importMeta: {},
   });
@@ -1350,37 +1349,30 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./error/assert.js", 13);
-      observeImports(map, "./module-instance.js", 50);
+      observeImports(map, "./module-proxy.js", 49);
       observeImports(map, "./commons.js", 0);
+      observeImports(map, "./compartment-evaluate.js", 50);
     },
     liveVar: {
     },
     onceVar: {
-      link: cells[51].link.set,
-      instantiate: cells[51].instantiate.set,
+      makeVirtualModuleInstance: cells[51].makeVirtualModuleInstance.set,
+      makeModuleInstance: cells[51].makeModuleInstance.set,
     },
     importMeta: {},
   });
   functors[52]({
     imports(entries) {
       const map = new Map(entries);
-      observeImports(map, "./commons.js", 0);
-      observeImports(map, "./global-object.js", 30);
       observeImports(map, "./error/assert.js", 13);
-      observeImports(map, "./permits.js", 16);
-      observeImports(map, "./module-load.js", 47);
-      observeImports(map, "./module-link.js", 51);
-      observeImports(map, "./module-proxy.js", 48);
-      observeImports(map, "./compartment-evaluate.js", 49);
-      observeImports(map, "./make-safe-evaluator.js", 38);
+      observeImports(map, "./module-instance.js", 51);
+      observeImports(map, "./commons.js", 0);
     },
     liveVar: {
     },
     onceVar: {
-      InertCompartment: cells[52].InertCompartment.set,
-      CompartmentPrototype: cells[52].CompartmentPrototype.set,
-      compartmentOptions: cells[52].compartmentOptions.set,
-      makeCompartmentConstructor: cells[52].makeCompartmentConstructor.set,
+      link: cells[52].link.set,
+      instantiate: cells[52].instantiate.set,
     },
     importMeta: {},
   });
@@ -1388,12 +1380,22 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./compartment.js", 52);
+      observeImports(map, "./global-object.js", 31);
+      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./permits.js", 16);
+      observeImports(map, "./module-load.js", 48);
+      observeImports(map, "./module-link.js", 52);
+      observeImports(map, "./module-proxy.js", 49);
+      observeImports(map, "./compartment-evaluate.js", 50);
+      observeImports(map, "./make-safe-evaluator.js", 39);
     },
     liveVar: {
     },
     onceVar: {
-      getAnonymousIntrinsics: cells[53].getAnonymousIntrinsics.set,
+      InertCompartment: cells[53].InertCompartment.set,
+      CompartmentPrototype: cells[53].CompartmentPrototype.set,
+      compartmentOptions: cells[53].compartmentOptions.set,
+      makeCompartmentConstructor: cells[53].makeCompartmentConstructor.set,
     },
     importMeta: {},
   });
@@ -1401,11 +1403,12 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
+      observeImports(map, "./compartment.js", 53);
     },
     liveVar: {
     },
     onceVar: {
-      tameHarden: cells[54].tameHarden.set,
+      getAnonymousIntrinsics: cells[54].getAnonymousIntrinsics.set,
     },
     importMeta: {},
   });
@@ -1417,7 +1420,7 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      tameSymbolConstructor: cells[55].tameSymbolConstructor.set,
+      tameHarden: cells[55].tameHarden.set,
     },
     importMeta: {},
   });
@@ -1429,8 +1432,7 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      tameFauxDataProperty: cells[56].tameFauxDataProperty.set,
-      tameFauxDataProperties: cells[56].tameFauxDataProperties.set,
+      tameSymbolConstructor: cells[56].tameSymbolConstructor.set,
     },
     importMeta: {},
   });
@@ -1442,7 +1444,8 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      tameRegeneratorRuntime: cells[57].tameRegeneratorRuntime.set,
+      tameFauxDataProperty: cells[57].tameFauxDataProperty.set,
+      tameFauxDataProperties: cells[57].tameFauxDataProperties.set,
     },
     importMeta: {},
   });
@@ -1454,11 +1457,23 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      shimArrayBufferTransfer: cells[58].shimArrayBufferTransfer.set,
+      tameRegeneratorRuntime: cells[58].tameRegeneratorRuntime.set,
     },
     importMeta: {},
   });
   functors[59]({
+    imports(entries) {
+      const map = new Map(entries);
+      observeImports(map, "./commons.js", 0);
+    },
+    liveVar: {
+    },
+    onceVar: {
+      shimArrayBufferTransfer: cells[59].shimArrayBufferTransfer.set,
+    },
+    importMeta: {},
+  });
+  functors[60]({
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
@@ -1467,12 +1482,12 @@ function observeImports(map, importName, importIndex) {
     liveVar: {
     },
     onceVar: {
-      chooseReporter: cells[59].chooseReporter.set,
-      reportInGroup: cells[59].reportInGroup.set,
+      chooseReporter: cells[60].chooseReporter.set,
+      reportInGroup: cells[60].reportInGroup.set,
     },
     importMeta: {},
   });
-  functors[60]({
+  functors[61]({
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "@endo/env-options", 3);
@@ -1487,54 +1502,40 @@ function observeImports(map, importName, importIndex) {
       observeImports(map, "./tame-temporal-object.js", 22);
       observeImports(map, "./tame-nan-sidechannel.js", 23);
       observeImports(map, "./tame-regexp-constructor.js", 24);
-      observeImports(map, "./enable-property-overrides.js", 26);
-      observeImports(map, "./tame-locale-methods.js", 27);
-      observeImports(map, "./global-object.js", 30);
-      observeImports(map, "./make-safe-evaluator.js", 38);
+      observeImports(map, "./tame-url-constructor.js", 25);
+      observeImports(map, "./enable-property-overrides.js", 27);
+      observeImports(map, "./tame-locale-methods.js", 28);
+      observeImports(map, "./global-object.js", 31);
+      observeImports(map, "./make-safe-evaluator.js", 39);
       observeImports(map, "./permits.js", 16);
-      observeImports(map, "./tame-function-tostring.js", 39);
-      observeImports(map, "./tame-domains.js", 40);
-      observeImports(map, "./tame-module-source.js", 41);
-      observeImports(map, "./error/tame-console.js", 44);
-      observeImports(map, "./error/tame-error-constructor.js", 46);
+      observeImports(map, "./tame-function-tostring.js", 40);
+      observeImports(map, "./tame-domains.js", 41);
+      observeImports(map, "./tame-module-source.js", 42);
+      observeImports(map, "./error/tame-console.js", 45);
+      observeImports(map, "./error/tame-error-constructor.js", 47);
       observeImports(map, "./error/assert.js", 13);
-      observeImports(map, "./get-anonymous-intrinsics.js", 53);
-      observeImports(map, "./compartment.js", 52);
-      observeImports(map, "./tame-harden.js", 54);
-      observeImports(map, "./tame-symbol-constructor.js", 55);
-      observeImports(map, "./tame-faux-data-properties.js", 56);
-      observeImports(map, "./tame-regenerator-runtime.js", 57);
-      observeImports(map, "./shim-arraybuffer-transfer.js", 58);
-      observeImports(map, "./reporting.js", 59);
+      observeImports(map, "./get-anonymous-intrinsics.js", 54);
+      observeImports(map, "./compartment.js", 53);
+      observeImports(map, "./tame-harden.js", 55);
+      observeImports(map, "./tame-symbol-constructor.js", 56);
+      observeImports(map, "./tame-faux-data-properties.js", 57);
+      observeImports(map, "./tame-regenerator-runtime.js", 58);
+      observeImports(map, "./shim-arraybuffer-transfer.js", 59);
+      observeImports(map, "./reporting.js", 60);
     },
     liveVar: {
     },
     onceVar: {
-      repairIntrinsics: cells[60].repairIntrinsics.set,
-    },
-    importMeta: {},
-  });
-  functors[61]({
-    imports(entries) {
-      const map = new Map(entries);
-      observeImports(map, "./assert-sloppy-mode.js", 1);
-      observeImports(map, "./commons.js", 0);
-      observeImports(map, "./lockdown.js", 60);
-    },
-    liveVar: {
-    },
-    onceVar: {
+      repairIntrinsics: cells[61].repairIntrinsics.set,
     },
     importMeta: {},
   });
   functors[62]({
     imports(entries) {
       const map = new Map(entries);
+      observeImports(map, "./assert-sloppy-mode.js", 1);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./compartment.js", 52);
-      observeImports(map, "./tame-function-tostring.js", 39);
-      observeImports(map, "./intrinsics.js", 17);
-      observeImports(map, "./reporting.js", 59);
+      observeImports(map, "./lockdown.js", 61);
     },
     liveVar: {
     },
@@ -1546,7 +1547,10 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/assert.js", 13);
+      observeImports(map, "./compartment.js", 53);
+      observeImports(map, "./tame-function-tostring.js", 40);
+      observeImports(map, "./intrinsics.js", 17);
+      observeImports(map, "./reporting.js", 60);
     },
     liveVar: {
     },
@@ -1558,7 +1562,6 @@ function observeImports(map, importName, importIndex) {
     imports(entries) {
       const map = new Map(entries);
       observeImports(map, "./commons.js", 0);
-      observeImports(map, "./error/console.js", 42);
       observeImports(map, "./error/assert.js", 13);
     },
     liveVar: {
@@ -1570,10 +1573,23 @@ function observeImports(map, importName, importIndex) {
   functors[65]({
     imports(entries) {
       const map = new Map(entries);
-      observeImports(map, "./src/lockdown-shim.js", 61);
-      observeImports(map, "./src/compartment-shim.js", 62);
-      observeImports(map, "./src/assert-shim.js", 63);
-      observeImports(map, "./src/console-shim.js", 64);
+      observeImports(map, "./commons.js", 0);
+      observeImports(map, "./error/console.js", 43);
+      observeImports(map, "./error/assert.js", 13);
+    },
+    liveVar: {
+    },
+    onceVar: {
+    },
+    importMeta: {},
+  });
+  functors[66]({
+    imports(entries) {
+      const map = new Map(entries);
+      observeImports(map, "./src/lockdown-shim.js", 62);
+      observeImports(map, "./src/compartment-shim.js", 63);
+      observeImports(map, "./src/assert-shim.js", 64);
+      observeImports(map, "./src/console-shim.js", 65);
     },
     liveVar: {
     },
@@ -2311,8 +2327,13 @@ freeze(makeEnvironmentCaptor);
   // eslint-disable-next-line no-restricted-globals
 } = globalThis;
 
-const { freeze, defineProperty, getOwnPropertyDescriptor, getPrototypeOf } =
-  Object;
+const {
+  freeze,
+  defineProperty,
+  entries,
+  getOwnPropertyDescriptor,
+  getPrototypeOf,
+} = Object;
 const { apply, ownKeys } = Reflect;
 
 // Capture the WeakMap prototype methods up front so we can use them with
@@ -2361,6 +2382,18 @@ const { get: uint8ArrayBuffer } = getOwnPropertyDescriptor(
 );
 
 /**
+ * Insist that a value is a genuine `ArrayBuffer` exotic object (i.e., a user
+ * code equivalent of `? RequireInternalSlot(arrayBuffer, [[ArrayBufferData]])`).
+ *
+ * @param {unknown} arrayBuffer
+ * @returns {asserts arrayBuffer is ArrayBuffer}
+ */
+const insistArrayBuffer = arrayBuffer => {
+  // Reading byteLength should be an efficient check.
+  apply(arrayBufferByteLength, arrayBuffer, []);
+};
+
+/**
  * Copy a range of values from a genuine ArrayBuffer exotic object into a new
  * ArrayBuffer.
  *
@@ -2392,9 +2425,7 @@ if (optTransfer) {
   optArrayBufferTransfer = arrayBuffer => apply(optTransfer, arrayBuffer, []);
 } else if (optStructuredClone) {
   optArrayBufferTransfer = arrayBuffer => {
-    // Hopefully, a zero-length slice is cheap, but still enforces that
-    // `arrayBuffer` is a genuine `ArrayBuffer` exotic object.
-    arrayBufferSlice(arrayBuffer, 0, 0);
+    insistArrayBuffer(arrayBuffer);
     return optStructuredClone(arrayBuffer, {
       transfer: [arrayBuffer],
     });
@@ -2465,13 +2496,7 @@ const amplifyArrayBuffer = arrayBuffer => {
     if (isEmulatedImmutable(this)) {
       return false;
     }
-    // Genuine `ArrayBuffer.prototype.detached` is a stage-finished accessor
-    // on platforms with the resizable-ArrayBuffer proposal. On older
-    // platforms (Node <= 18, Hermes) it does not exist; the conservative
-    // answer for a non-detached genuine buffer in that case is false.
-    if (optArrayBufferDetached === undefined) {
-      return false;
-    }
+    // @ts-expect-error TS2769 if we reach this line, there's definitely a function to apply.
     return apply(optArrayBufferDetached, this, []);
   },
   /**
@@ -2483,9 +2508,7 @@ const amplifyArrayBuffer = arrayBuffer => {
       // cannot grow.
       return apply(arrayBufferByteLength, amplifyArrayBuffer(this), []);
     }
-    if (optArrayBufferMaxByteLength === undefined) {
-      return apply(arrayBufferByteLength, this, []);
-    }
+    // @ts-expect-error TS2769 if we reach this line, there's definitely a function to apply.
     return apply(optArrayBufferMaxByteLength, this, []);
   },
   /**
@@ -2495,16 +2518,18 @@ const amplifyArrayBuffer = arrayBuffer => {
     if (isEmulatedImmutable(this)) {
       return false;
     }
-    if (optArrayBufferResizable === undefined) {
-      return false;
-    }
+    // @ts-expect-error TS2769 if we reach this line, there's definitely a function to apply.
     return apply(optArrayBufferResizable, this, []);
   },
   /**
    * @this {ArrayBuffer}
    */
   get immutable() {
-    return isEmulatedImmutable(this);
+    if (isEmulatedImmutable(this)) {
+      return true;
+    }
+    insistArrayBuffer(this);
+    return false;
   },
   /**
    * @this {ArrayBuffer}
@@ -2531,11 +2556,6 @@ const amplifyArrayBuffer = arrayBuffer => {
     if (isEmulatedImmutable(this)) {
       throw TypeError('Cannot resize an immutable ArrayBuffer');
     }
-    if (optResize === undefined) {
-      throw TypeError(
-        'Cannot resize ArrayBuffer: underlying platform lacks ArrayBuffer.prototype.resize',
-      );
-    }
     return apply(optResize, this, [newByteLength]);
   },
   /**
@@ -2546,11 +2566,6 @@ const amplifyArrayBuffer = arrayBuffer => {
     if (isEmulatedImmutable(this)) {
       throw TypeError('Cannot detach an immutable ArrayBuffer');
     }
-    if (optTransfer === undefined) {
-      throw TypeError(
-        'Cannot transfer ArrayBuffer: underlying platform lacks ArrayBuffer.prototype.transfer',
-      );
-    }
     return apply(optTransfer, this, [newLength]);
   },
   /**
@@ -2560,11 +2575,6 @@ const amplifyArrayBuffer = arrayBuffer => {
   transferToFixedLength(newLength = undefined) {
     if (isEmulatedImmutable(this)) {
       throw TypeError('Cannot detach an immutable ArrayBuffer');
-    }
-    if (optTransferToFixedLength === undefined) {
-      throw TypeError(
-        'Cannot transferToFixedLength ArrayBuffer: underlying platform lacks ArrayBuffer.prototype.transferToFixedLength',
-      );
     }
     return apply(optTransferToFixedLength, this, [newLength]);
   },
@@ -2587,9 +2597,24 @@ const amplifyArrayBuffer = arrayBuffer => {
   },
 };
 
+// Avoid *introducing* properties unrelated to immutable ArrayBuffers.
+$h͏_once.immutableArrayBufferLibProperties(immutableArrayBufferLibProperties);const optionalProperties={
+  detached: optArrayBufferDetached,
+  maxByteLength: optArrayBufferMaxByteLength,
+  resizable: optArrayBufferResizable,
+  resize: optResize,
+  transfer: optTransfer,
+  transferToFixedLength: optTransferToFixedLength,
+};
+for (const [name, optMethod] of entries(optionalProperties)) {
+  if (!optMethod) {
+    delete immutableArrayBufferLibProperties[name];
+  }
+}
+
 // Better fidelity emulation of a class prototype: each property is
 // non-enumerable, matching the shape `ArrayBuffer.prototype` itself uses.
-$h͏_once.immutableArrayBufferLibProperties(immutableArrayBufferLibProperties);for(const key of ownKeys(immutableArrayBufferLibProperties)){
+for (const key of ownKeys(immutableArrayBufferLibProperties)) {
   defineProperty(immutableArrayBufferLibProperties, key, {
     enumerable: false,
   });
@@ -4451,7 +4476,7 @@ const freezeTypedArray = array => {
 })()
 ,
 // === 15. ses ./src/cauterize-property.js ===
-({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let hasOwn;$h͏_imports([["./commons.js", [["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]]]]]);
+({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let getOwnPropertyDescriptor,hasOwn;$h͏_imports([["./commons.js", [["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]]]]]);
 
 /**
  * @import {Reporter} from './reporting-types.js'
@@ -4511,6 +4536,26 @@ const freezeTypedArray = array => {
         obj.prototype = undefined;
         if (obj.prototype === undefined) {
           warn(`Tolerating undeletable ${subPath} === undefined`);
+          return;
+        }
+      }
+      if (
+        typeof obj === 'function' &&
+        (prop === 'arguments' || prop === 'caller')
+      ) {
+        // Some engines (Chromium's V8 through at least 133, as shipped in the
+        // Android System WebView) give every API function own, frozen
+        // `arguments: null` and `caller: null` poison pills. They cannot be
+        // deleted, and they leak nothing: a frozen `null` is inert. Tolerate
+        // exactly that shape; anything else still fails lockdown.
+        const descriptor = getOwnPropertyDescriptor(obj, prop);
+        if (
+          descriptor !== undefined &&
+          descriptor.value === null &&
+          descriptor.writable === false &&
+          descriptor.configurable === false
+        ) {
+          warn(`Tolerating undeletable ${subPath} === null`);
           return;
         }
       }
@@ -4637,6 +4682,18 @@ const freezeTypedArray = array => {
   TextEncoder: 'TextEncoder',
   TextDecoder: 'TextDecoder',
 
+  // WHATWG URL Standard
+  // https://url.spec.whatwg.org/
+  // `URLSearchParams` is a pure, powerless data structure with no static
+  // side channels. It is permitted universally; its hidden iterator
+  // prototype is tamed separately (see `%URLSearchParamsIteratorPrototype%`).
+  // `URL` is *not* universal: it carries the createObjectURL` /
+  // `revokeObjectURL` authority, so it takes the `Date`-style split across
+  // `initialGlobalPropertyNames` (`%InitialURL%`) and `sharedGlobalPropertyNames`
+  // (`%SharedURL%`). On hosts that do not provide either (XS), the sampling
+  // pass tolerates the absence.
+  URLSearchParams: 'URLSearchParams',
+
   // *** Annex B
 
   escape: 'escape',
@@ -4666,6 +4723,15 @@ const freezeTypedArray = array => {
   Date: '%InitialDate%',
   Error: '%InitialError%',
   RegExp: '%InitialRegExp%',
+
+  // WHATWG URL Standard
+  // https://url.spec.whatwg.org/
+  // The start compartment keeps the host's full `URL`, including the ambient
+  // `createObjectURL` / `revokeObjectURL` blob-registry methods, which a host
+  // application may legitimately need. Shared compartments receive the tamed
+  // `%SharedURL%` instead. `lockdown({ urlBlobTaming: 'remove' })` collapses
+  // the split by binding `%InitialURL%` to `%SharedURL%` as well.
+  URL: '%InitialURL%',
 
   // Omit `Symbol`, because we want the original to appear on the
   // start compartment without passing through the permits mechanism, since
@@ -4718,6 +4784,13 @@ const freezeTypedArray = array => {
   Error: '%SharedError%',
   RegExp: '%SharedRegExp%',
   Symbol: '%SharedSymbol%',
+
+  // WHATWG URL Standard
+  // https://url.spec.whatwg.org/
+  // The tamed `URL`: same prototype as `%InitialURL%` (so `instanceof URL` holds
+  // across the boundary), but `createObjectURL` / `revokeObjectURL` are
+  // omitted.
+  URL: '%SharedURL%',
 
   // *** Other Properties of the Global Object
 
@@ -5404,6 +5477,97 @@ const CommonMath = {
     toGMTString: fn,
 
     toTemporalInstant: fn,
+  },
+
+  // WHATWG URL Standard
+  // https://url.spec.whatwg.org/
+
+  // `%InitialURL%` is the powered start-compartment binding. It keeps the
+  // ambient blob-registry statics; on hosts that lack them (or under
+  // `urlBlobTaming: 'remove'`, where `%InitialURL%` is bound to `%SharedURL%`)
+  // they are simply absent, which the whitelist pass tolerates.
+  '%InitialURL%': {
+    // Properties of the URL Constructor
+    '[[Proto]]': '%FunctionPrototype%',
+    parse: fn,
+    canParse: fn,
+    // Ambient blob-registry authority the start compartment may keep.
+    createObjectURL: fn,
+    revokeObjectURL: fn,
+    prototype: '%URLPrototype%',
+  },
+
+  // `%SharedURL%` is the tamed binding installed on every compartment created
+  // after lockdown. It omits `createObjectURL` and `revokeObjectURL` so a
+  // shared compartment cannot mint or revoke blob URLs.
+  '%SharedURL%': {
+    // Properties of the URL Constructor
+    '[[Proto]]': '%FunctionPrototype%',
+    parse: fn,
+    canParse: fn,
+    prototype: '%URLPrototype%',
+  },
+
+  '%URLPrototype%': {
+    // `constructor` points at the tamed `%SharedURL%` so no compartment
+    // reaches the powered `%InitialURL%` via `URL.prototype.constructor`, mirroring
+    // how `%DatePrototype%.constructor` points at `%SharedDate%`.
+    constructor: '%SharedURL%',
+    hash: accessor,
+    host: accessor,
+    hostname: accessor,
+    href: accessor,
+    // `origin` and `searchParams` are read-only in the WHATWG standard.
+    origin: getter,
+    password: accessor,
+    pathname: accessor,
+    port: accessor,
+    protocol: accessor,
+    search: accessor,
+    searchParams: getter,
+    username: accessor,
+    toJSON: fn,
+    toString: fn,
+    '@@toStringTag': 'string',
+  },
+
+  URLSearchParams: {
+    // Properties of the URLSearchParams Constructor
+    '[[Proto]]': '%FunctionPrototype%',
+    prototype: '%URLSearchParamsPrototype%',
+  },
+
+  '%URLSearchParamsPrototype%': {
+    constructor: 'URLSearchParams',
+    append: fn,
+    delete: fn,
+    get: fn,
+    getAll: fn,
+    has: fn,
+    set: fn,
+    sort: fn,
+    size: getter,
+    toString: fn,
+    // Each returns an instance of `%URLSearchParamsIteratorPrototype%`, tamed
+    // below.
+    entries: fn,
+    forEach: fn,
+    keys: fn,
+    values: fn,
+    '@@iterator': fn,
+    '@@toStringTag': 'string',
+  },
+
+  // The URLSearchParams iterator prototype has no name on the global; it is
+  // reachable only by walking an instance (see `get-anonymous-intrinsics.js`,
+  // which samples it). Taming it here keeps a compartment holding a single
+  // `URLSearchParams` from mutating every other compartment's iteration.
+  '%URLSearchParamsIteratorPrototype%': {
+    '[[Proto]]': '%IteratorPrototype%',
+    next: fn,
+    // `return` is absent on some hosts (e.g. Node); permitted when present.
+    return: fn,
+    '@@toStringTag': 'string',
   },
 
   // Text Processing
@@ -7873,7 +8037,120 @@ const methods = {
 }$h͏_once.default(      tameRegExpConstructor);
 })()
 ,
-// === 25. ses ./src/enablements.js ===
+// === 25. ses ./src/tame-url-constructor.js ===
+({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let TypeError,construct,defineProperties,globalThis;$h͏_imports([["./commons.js", [["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["construct",[$h͏_a => (construct = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]]]);
+
+
+
+
+
+
+
+
+/**
+ * Tame the host's `URL` constructor into a `Date`-style split: a powered
+ * start-compartment binding (`%InitialURL%`) and a powerless
+ * shared-compartment binding (`%SharedURL%`).
+ *
+ * The two constructors share the host's `URL.prototype`, so an instance
+ * constructed on either side satisfies `instanceof URL` on the other. The
+ * shared binding delegates construction to the host `URL` and exposes only
+ * the pure static helpers `parse` and `canParse`; it omits
+ * `createObjectURL` and `revokeObjectURL`, the ambient blob-registry
+ * authority that ocap discipline forbids from shared compartments.
+ *
+ * The start-compartment binding keeps the host's full `URL` (including the
+ * blob methods) by default, as an ambient authority a host application may
+ * legitimately need. The `urlBlobTaming: 'remove'` lockdown option
+ * collapses the split so the start compartment also receives the tamed
+ * constructor and the blob methods are removed everywhere.
+ *
+ * On hosts that do not provide `URL` (notably XS), this returns no
+ * intrinsics and lockdown proceeds without them, exactly as before.
+ *
+ * @param {'retain' | 'remove'} [urlBlobTaming]
+ */
+               function tameUrlConstructor(urlBlobTaming = 'retain') {
+  const OriginalURL = globalThis.URL;
+  if (typeof OriginalURL !== 'function') {
+    // Host without `URL` (e.g. XS). Nothing to tame; compartments observe
+    // its absence exactly as they do today.
+    return {};
+  }
+
+  const URLPrototype = OriginalURL.prototype;
+
+  // The tamed, powerless `URL`. It delegates construction to the host `URL`
+  // (so instances get real internal slots) and shares the host prototype
+  // (so `instanceof URL` holds across the compartment boundary). The blob
+  // static methods are simply never installed on it.
+  // eslint-disable-next-line no-shadow
+  const SharedURL = function URL(...rest) {
+    if (new.target === undefined) {
+      // `URL` is not callable as a plain function on any host either.
+      throw TypeError(
+        'secure mode Calling %SharedURL% constructor as a function throws',
+      );
+    }
+    return construct(OriginalURL, rest, new.target);
+  };
+
+  defineProperties(SharedURL, {
+    length: { value: OriginalURL.length },
+    prototype: {
+      value: URLPrototype,
+      writable: false,
+      enumerable: false,
+      configurable: false,
+    },
+  });
+
+  // The pure static parse helpers are admitted when the host provides them.
+  // Older hosts that lack them are handled by the same skip-when-missing
+  // pass that handles `URL` itself.
+  if (typeof OriginalURL.parse === 'function') {
+    defineProperties(SharedURL, {
+      parse: {
+        value: OriginalURL.parse,
+        writable: true,
+        enumerable: false,
+        configurable: true,
+      },
+    });
+  }
+  if (typeof OriginalURL.canParse === 'function') {
+    defineProperties(SharedURL, {
+      canParse: {
+        value: OriginalURL.canParse,
+        writable: true,
+        enumerable: false,
+        configurable: true,
+      },
+    });
+  }
+
+  // Point the shared prototype's `constructor` at the tamed constructor so
+  // that no compartment reaches the powered start-compartment `URL` (which
+  // may retain the blob methods) via `URL.prototype.constructor`. This
+  // mirrors how `%DatePrototype%.constructor` points at `%SharedDate%`.
+  defineProperties(URLPrototype, {
+    constructor: { value: SharedURL },
+  });
+
+  // Default: the start compartment keeps the host's full `URL`. With
+  // `urlBlobTaming: 'remove'`, the split collapses: the start compartment
+  // also receives the tamed constructor, so the blob methods are gone
+  // everywhere and `URL` is a single binding shared by every compartment.
+  const InitialURL = urlBlobTaming === 'remove' ? SharedURL : OriginalURL;
+
+  return {
+    '%InitialURL%': InitialURL,
+    '%SharedURL%': SharedURL,
+  };
+}$h͏_once.default(      tameUrlConstructor);
+})()
+,
+// === 26. ses ./src/enablements.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let toStringTagSymbol,iteratorSymbol;$h͏_imports([["./commons.js", [["toStringTagSymbol",[$h͏_a => (toStringTagSymbol = $h͏_a)]],["iteratorSymbol",[$h͏_a => (iteratorSymbol = $h͏_a)]]]]]);
 
 
@@ -8111,7 +8388,7 @@ const methods = {
 };$h͏_once.severeEnablements(severeEnablements);
 })()
 ,
-// === 26. ses ./src/enable-property-overrides.js ===
+// === 27. ses ./src/enable-property-overrides.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Set,String,TypeError,arrayForEach,defineProperty,getOwnPropertyDescriptor,getOwnPropertyDescriptors,isPrimitive,hasOwn,ownKeys,setHas,minEnablements,moderateEnablements,severeEnablements;$h͏_imports([["./commons.js", [["Set",[$h͏_a => (Set = $h͏_a)]],["String",[$h͏_a => (String = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayForEach",[$h͏_a => (arrayForEach = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]],["isPrimitive",[$h͏_a => (isPrimitive = $h͏_a)]],["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]],["ownKeys",[$h͏_a => (ownKeys = $h͏_a)]],["setHas",[$h͏_a => (setHas = $h͏_a)]]]],["./enablements.js", [["minEnablements",[$h͏_a => (minEnablements = $h͏_a)]],["moderateEnablements",[$h͏_a => (moderateEnablements = $h͏_a)]],["severeEnablements",[$h͏_a => (severeEnablements = $h͏_a)]]]]]);
 
 
@@ -8325,7 +8602,7 @@ const methods = {
 }$h͏_once.default(      enablePropertyOverrides);
 })()
 ,
-// === 27. ses ./src/tame-locale-methods.js ===
+// === 28. ses ./src/tame-locale-methods.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Number,String,TypeError,defineProperty,freezeRegexp,getOwnPropertyNames,isPrimitive,regexpExec,assert;$h͏_imports([["./commons.js", [["Number",[$h͏_a => (Number = $h͏_a)]],["String",[$h͏_a => (String = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["getOwnPropertyNames",[$h͏_a => (getOwnPropertyNames = $h͏_a)]],["isPrimitive",[$h͏_a => (isPrimitive = $h͏_a)]],["regexpExec",[$h͏_a => (regexpExec = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -8407,7 +8684,7 @@ const numberToString = tamedMethods.toString;
 }$h͏_once.default(      tameLocaleMethods);
 })()
 ,
-// === 28. ses ./src/make-eval-function.js ===
+// === 29. ses ./src/make-eval-function.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';$h͏_imports([]);/**
  * makeEvalFunction()
  * A safe version of the native eval function which relies on
@@ -8438,7 +8715,7 @@ const numberToString = tamedMethods.toString;
 };$h͏_once.makeEvalFunction(makeEvalFunction);
 })()
 ,
-// === 29. ses ./src/make-function-constructor.js ===
+// === 30. ses ./src/make-function-constructor.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_FUNCTION,arrayJoin,arrayPop,defineProperties,getPrototypeOf,assert;$h͏_imports([["./commons.js", [["FERAL_FUNCTION",[$h͏_a => (FERAL_FUNCTION = $h͏_a)]],["arrayJoin",[$h͏_a => (arrayJoin = $h͏_a)]],["arrayPop",[$h͏_a => (arrayPop = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["getPrototypeOf",[$h͏_a => (getPrototypeOf = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -8520,7 +8797,7 @@ const { Fail } = assert;
 };$h͏_once.makeFunctionConstructor(makeFunctionConstructor);
 })()
 ,
-// === 30. ses ./src/global-object.js ===
+// === 31. ses ./src/global-object.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let TypeError,assign,create,defineProperty,entries,freeze,hasOwn,unscopablesSymbol,makeEvalFunction,makeFunctionConstructor,constantProperties,universalPropertyNames;$h͏_imports([["./commons.js", [["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["assign",[$h͏_a => (assign = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["entries",[$h͏_a => (entries = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]],["unscopablesSymbol",[$h͏_a => (unscopablesSymbol = $h͏_a)]]]],["./make-eval-function.js", [["makeEvalFunction",[$h͏_a => (makeEvalFunction = $h͏_a)]]]],["./make-function-constructor.js", [["makeFunctionConstructor",[$h͏_a => (makeFunctionConstructor = $h͏_a)]]]],["./permits.js", [["constantProperties",[$h͏_a => (constantProperties = $h͏_a)]],["universalPropertyNames",[$h͏_a => (universalPropertyNames = $h͏_a)]]]]]);
 
 
@@ -8698,7 +8975,7 @@ const { Fail } = assert;
 };$h͏_once.setGlobalObjectEvaluators(setGlobalObjectEvaluators);
 })()
 ,
-// === 31. ses ./src/strict-scope-terminator.js ===
+// === 32. ses ./src/strict-scope-terminator.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Proxy,String,TypeError,ReferenceError,create,freeze,getOwnPropertyDescriptors,assert;$h͏_imports([["./commons.js", [["Proxy",[$h͏_a => (Proxy = $h͏_a)]],["String",[$h͏_a => (String = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["ReferenceError",[$h͏_a => (ReferenceError = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -8800,7 +9077,7 @@ const scopeProxyHandlerProperties = {
 );$h͏_once.strictScopeTerminator(strictScopeTerminator);
 })()
 ,
-// === 32. ses ./src/sloppy-globals-scope-terminator.js ===
+// === 33. ses ./src/sloppy-globals-scope-terminator.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Proxy,create,freeze,getOwnPropertyDescriptors,reflectSet,strictScopeTerminatorHandler,alwaysThrowHandler;$h͏_imports([["./commons.js", [["Proxy",[$h͏_a => (Proxy = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]],["reflectSet",[$h͏_a => (reflectSet = $h͏_a)]]]],["./strict-scope-terminator.js", [["strictScopeTerminatorHandler",[$h͏_a => (strictScopeTerminatorHandler = $h͏_a)]],["alwaysThrowHandler",[$h͏_a => (alwaysThrowHandler = $h͏_a)]]]]]);
 
 
@@ -8864,7 +9141,7 @@ const objTarget = freeze({ __proto__: null });
 freeze(createSloppyGlobalsScopeTerminator);
 })()
 ,
-// === 33. ses ./src/eval-scope.js ===
+// === 34. ses ./src/eval-scope.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_EVAL,create,defineProperties,freeze,assert;$h͏_imports([["./commons.js", [["FERAL_EVAL",[$h͏_a => (FERAL_EVAL = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -8956,7 +9233,7 @@ const { Fail } = assert;
 };$h͏_once.makeEvalScopeKit(makeEvalScopeKit);
 })()
 ,
-// === 34. ses ./src/get-source-url.js ===
+// === 35. ses ./src/get-source-url.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_REG_EXP,freezeRegexp,regexpExec,stringSlice;$h͏_imports([["./commons.js", [["FERAL_REG_EXP",[$h͏_a => (FERAL_REG_EXP = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["regexpExec",[$h͏_a => (regexpExec = $h͏_a)]],["stringSlice",[$h͏_a => (stringSlice = $h͏_a)]]]]]);
 
 
@@ -9016,8 +9293,9 @@ const sourceMetaEntriesRegExp = freezeRegexp(
 };$h͏_once.getSourceURL(getSourceURL);
 })()
 ,
-// === 35. ses ./src/transforms.js ===
-({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_REG_EXP,SyntaxError,freezeRegexp,regexpReplace,regexpSearch,sealRegexp,stringSlice,stringSplit,freeze,getSourceURL;$h͏_imports([["./commons.js", [["FERAL_REG_EXP",[$h͏_a => (FERAL_REG_EXP = $h͏_a)]],["SyntaxError",[$h͏_a => (SyntaxError = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["regexpReplace",[$h͏_a => (regexpReplace = $h͏_a)]],["regexpSearch",[$h͏_a => (regexpSearch = $h͏_a)]],["sealRegexp",[$h͏_a => (sealRegexp = $h͏_a)]],["stringSlice",[$h͏_a => (stringSlice = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]]]],["./get-source-url.js", [["getSourceURL",[$h͏_a => (getSourceURL = $h͏_a)]]]]]);
+// === 36. ses ./src/transforms.js ===
+({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_REG_EXP,SyntaxError,freezeRegexp,regexpExec,regexpReplace,regexpSearch,sealRegexp,stringSlice,stringSplit,freeze,getSourceURL;$h͏_imports([["./commons.js", [["FERAL_REG_EXP",[$h͏_a => (FERAL_REG_EXP = $h͏_a)]],["SyntaxError",[$h͏_a => (SyntaxError = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["regexpExec",[$h͏_a => (regexpExec = $h͏_a)]],["regexpReplace",[$h͏_a => (regexpReplace = $h͏_a)]],["regexpSearch",[$h͏_a => (regexpSearch = $h͏_a)]],["sealRegexp",[$h͏_a => (sealRegexp = $h͏_a)]],["stringSlice",[$h͏_a => (stringSlice = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]]]],["./get-source-url.js", [["getSourceURL",[$h͏_a => (getSourceURL = $h͏_a)]]]]]);
+
 
 
 
@@ -9129,8 +9407,78 @@ const htmlCommentPattern = sealRegexp(
 // /////////////////////////////////////////////////////////////////////////////
 $h͏_once.evadeHtmlCommentTest(evadeHtmlCommentTest);
 const importPattern = sealRegexp(
-  new FERAL_REG_EXP('(^|[^.]|\\.\\.\\.)\\bimport(\\s*(?:\\(|/[/*]))', 'g'),
+  new FERAL_REG_EXP('(^|[^.]|\\.\\.\\.)\\bimport(\\s*(?:\\(|\\.|/[/*]))', 'g'),
 );
+
+/**
+ * Matches one line of a run of `//# sourceURL=` and `//# sourceMappingURL=`
+ * comments at the very end of the source (`sourceMetaTrailerStart` finds
+ * the run), as module-source, compartment-mapper and
+ * bundlers append to evaluated code (a module's location may well contain
+ * `import.`, as in `conditional-import.js`).
+ *
+ * Each line must begin at a line start and its value must hold no whitespace
+ * and none of `*`, backtick, `$`, quotes or backslash. Such a line is inert
+ * wherever it stands: outside any literal it is a line comment; a regular
+ * expression literal cannot span lines; and inside a block comment, a string
+ * continued from the line before or a template literal, the line can neither
+ * close that context (no `*`, quote or backtick) nor open a substitution (no
+ * `$`). Since nothing but whitespace follows the run, an unclosed context
+ * there is a SyntaxError. So `rejectImportExpressions` need not scan it.
+ *
+ * A `/*# sourceMappingURL=` block comment is not skipped but scanned like
+ * any other code, which can only make the check stricter.
+ */
+const sourceMetaLinePattern = freezeRegexp(
+  new FERAL_REG_EXP('^//# source(?:Mapping)?URL=[^\\s*`$\'"\\\\]*$'),
+);
+
+const whitespacePattern = freezeRegexp(new FERAL_REG_EXP('^\\s$'));
+
+const lineTerminatorPattern = freezeRegexp(
+  new FERAL_REG_EXP('^[\\n\\r\\u2028\\u2029]$'),
+);
+
+/**
+ * Returns the index at which the trailing run of source meta comments
+ * begins, at its leading line terminator if it has one, or the length of
+ * the source if there is no such run. It reads the source backward, one
+ * line at a time, and tests each line with `sourceMetaLinePattern` alone,
+ * so it takes time linear in the length of the source. A single regular
+ * expression for the whole run, `(?:(?:^|[\n\r\u2028\u2029])<line>)+\s*$`,
+ * finds the same run, but a search retries it at every line terminator,
+ * which takes time quadratic in the number of lines of the run.
+ *
+ * @param {string} src
+ * @returns {number}
+ */
+const sourceMetaTrailerStart = src => {
+  let end = src.length;
+  while (end > 0 && regexpExec(whitespacePattern, src[end - 1]) !== null) {
+    end -= 1;
+  }
+  let start = src.length;
+  for (;;) {
+    let lineStart = end;
+    while (
+      lineStart > 0 &&
+      regexpExec(lineTerminatorPattern, src[lineStart - 1]) === null
+    ) {
+      lineStart -= 1;
+    }
+    if (
+      regexpExec(sourceMetaLinePattern, stringSlice(src, lineStart, end)) ===
+      null
+    ) {
+      return start;
+    }
+    if (lineStart === 0) {
+      return 0;
+    }
+    start = lineStart - 1;
+    end = lineStart - 1;
+  }
+};
 
 /**
  * Conservatively reject the source text if it may contain a dynamic
@@ -9147,10 +9495,23 @@ const importPattern = sealRegexp(
  * apparent import expressions in literal strings or comments.
  *
  * The current conservative rule looks for the identifier "import"
- * followed by either an open paren or something that looks like the
- * beginning of a comment. We assume that we do not need to worry
- * about html comment syntax because that was already rejected by
- * rejectHtmlComments.
+ * followed by either an open paren, a dot, or something that looks like
+ * the beginning of a comment. The dot case rejects not just a
+ * phase-qualified call such as `import.source(...)` or `import.defer(...)`,
+ * but any property access under `import` at all, including `import.meta`,
+ * regardless of whether the property is then called. This is broader than
+ * strictly necessary: the substring "import." can occur incidentally, for
+ * example in a module path or a comment, and such source text is rejected
+ * too. That tradeoff is intentional: covering every `import.<name>` form,
+ * called or not, without naming specific property names, is judged simpler
+ * and safer than narrowing the match to the shape of a call. We assume that
+ * we do not need to worry about html comment syntax because that was
+ * already rejected by rejectHtmlComments.
+ *
+ * The scan stops short of a trailing run of `//# sourceURL=` or
+ * `//# sourceMappingURL=` comments whose values could not end a comment,
+ * string or template (see `sourceMetaTrailerStart`), so that a module
+ * whose location contains `import.` still loads.
  *
  * this \s *must* match all kinds of syntax-defined whitespace. If e.g.
  * U+2028 (LINE SEPARATOR) or U+2029 (PARAGRAPH SEPARATOR) is treated as
@@ -9163,7 +9524,8 @@ const importPattern = sealRegexp(
  * @returns {string}
  */
        const rejectImportExpressions = src => {
-  const lineNumber = getLineNumber(src, importPattern);
+  const scanned = stringSlice(src, 0, sourceMetaTrailerStart(src));
+  const lineNumber = getLineNumber(scanned, importPattern);
   if (lineNumber < 0) {
     return src;
   }
@@ -9288,7 +9650,7 @@ $h͏_once.applyTransforms(applyTransforms);const transforms=freeze({
 });$h͏_once.transforms(transforms);
 })()
 ,
-// === 36. ses ./src/scope-constants.js ===
+// === 37. ses ./src/scope-constants.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let arrayFilter,arrayIncludes,freezeRegexp,getOwnPropertyDescriptor,getOwnPropertyNames,hasOwn,regexpSearch,Set,setHas;$h͏_imports([["./commons.js", [["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["arrayIncludes",[$h͏_a => (arrayIncludes = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["getOwnPropertyNames",[$h͏_a => (getOwnPropertyNames = $h͏_a)]],["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]],["regexpSearch",[$h͏_a => (regexpSearch = $h͏_a)]],["Set",[$h͏_a => (Set = $h͏_a)]],["setHas",[$h͏_a => (setHas = $h͏_a)]]]]]);
 
 
@@ -9466,7 +9828,7 @@ function isImmutableDataProperty(obj, name) {
 };$h͏_once.getScopeConstants(getScopeConstants);
 })()
 ,
-// === 37. ses ./src/make-evaluate.js ===
+// === 38. ses ./src/make-evaluate.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_FUNCTION,arrayJoin,apply,getScopeConstants;$h͏_imports([["./commons.js", [["FERAL_FUNCTION",[$h͏_a => (FERAL_FUNCTION = $h͏_a)]],["arrayJoin",[$h͏_a => (arrayJoin = $h͏_a)]],["apply",[$h͏_a => (apply = $h͏_a)]]]],["./scope-constants.js", [["getScopeConstants",[$h͏_a => (getScopeConstants = $h͏_a)]]]]]);
 
 
@@ -9579,7 +9941,7 @@ function buildOptimizer(constants, name) {
 };$h͏_once.makeEvaluate(makeEvaluate);
 })()
 ,
-// === 38. ses ./src/make-safe-evaluator.js ===
+// === 39. ses ./src/make-safe-evaluator.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let apply,arrayFlatMap,freeze,identity,strictScopeTerminator,createSloppyGlobalsScopeTerminator,makeEvalScopeKit,applyTransforms,mandatoryTransforms,makeEvaluate,assert;$h͏_imports([["./commons.js", [["apply",[$h͏_a => (apply = $h͏_a)]],["arrayFlatMap",[$h͏_a => (arrayFlatMap = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["identity",[$h͏_a => (identity = $h͏_a)]]]],["./strict-scope-terminator.js", [["strictScopeTerminator",[$h͏_a => (strictScopeTerminator = $h͏_a)]]]],["./sloppy-globals-scope-terminator.js", [["createSloppyGlobalsScopeTerminator",[$h͏_a => (createSloppyGlobalsScopeTerminator = $h͏_a)]]]],["./eval-scope.js", [["makeEvalScopeKit",[$h͏_a => (makeEvalScopeKit = $h͏_a)]]]],["./transforms.js", [["applyTransforms",[$h͏_a => (applyTransforms = $h͏_a)]],["mandatoryTransforms",[$h͏_a => (mandatoryTransforms = $h͏_a)]]]],["./make-evaluate.js", [["makeEvaluate",[$h͏_a => (makeEvaluate = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -9694,7 +10056,7 @@ const { Fail } = assert;
 };$h͏_once.makeSafeEvaluator(makeSafeEvaluator);
 })()
 ,
-// === 39. ses ./src/tame-function-tostring.js ===
+// === 40. ses ./src/tame-function-tostring.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let WeakSet,defineProperty,freeze,functionPrototype,functionToString,stringEndsWith,weaksetAdd,weaksetHas;$h͏_imports([["./commons.js", [["WeakSet",[$h͏_a => (WeakSet = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["functionPrototype",[$h͏_a => (functionPrototype = $h͏_a)]],["functionToString",[$h͏_a => (functionToString = $h͏_a)]],["stringEndsWith",[$h͏_a => (stringEndsWith = $h͏_a)]],["weaksetAdd",[$h͏_a => (weaksetAdd = $h͏_a)]],["weaksetHas",[$h͏_a => (weaksetHas = $h͏_a)]]]]]);
 
 
@@ -9747,7 +10109,7 @@ let markVirtualizedNativeFunction;
 };$h͏_once.tameFunctionToString(tameFunctionToString);
 })()
 ,
-// === 40. ses ./src/tame-domains.js ===
+// === 41. ses ./src/tame-domains.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let TypeError,globalThis,getOwnPropertyDescriptor,defineProperty;$h͏_imports([["./commons.js", [["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]]]]]);Object.defineProperty(tameDomains,'name',{value:"tameDomains"});$h͏_once.tameDomains(tameDomains);
 
 
@@ -9791,7 +10153,7 @@ let markVirtualizedNativeFunction;
 }
 })()
 ,
-// === 41. ses ./src/tame-module-source.js ===
+// === 42. ses ./src/tame-module-source.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let functionPrototype,getPrototypeOf,globalThis,objectPrototype,setPrototypeOf;$h͏_imports([["./commons.js", [["functionPrototype",[$h͏_a => (functionPrototype = $h͏_a)]],["getPrototypeOf",[$h͏_a => (getPrototypeOf = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["objectPrototype",[$h͏_a => (objectPrototype = $h͏_a)]],["setPrototypeOf",[$h͏_a => (setPrototypeOf = $h͏_a)]]]]]);
 
 
@@ -9845,8 +10207,9 @@ let markVirtualizedNativeFunction;
 };$h͏_once.tameModuleSource(tameModuleSource);
 })()
 ,
-// === 42. ses ./src/error/console.js ===
-({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let WeakSet,arrayFilter,arrayFlatMap,arrayMap,arrayPop,arrayPush,defineProperty,freeze,fromEntries,globalThis,isError,stringEndsWith,stringIncludes,stringSplit,weaksetAdd,weaksetHas,stringIndexOf,stringSlice;$h͏_imports([["../commons.js", [["WeakSet",[$h͏_a => (WeakSet = $h͏_a)]],["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["arrayFlatMap",[$h͏_a => (arrayFlatMap = $h͏_a)]],["arrayMap",[$h͏_a => (arrayMap = $h͏_a)]],["arrayPop",[$h͏_a => (arrayPop = $h͏_a)]],["arrayPush",[$h͏_a => (arrayPush = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["fromEntries",[$h͏_a => (fromEntries = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["isError",[$h͏_a => (isError = $h͏_a)]],["stringEndsWith",[$h͏_a => (stringEndsWith = $h͏_a)]],["stringIncludes",[$h͏_a => (stringIncludes = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["weaksetAdd",[$h͏_a => (weaksetAdd = $h͏_a)]],["weaksetHas",[$h͏_a => (weaksetHas = $h͏_a)]],["stringIndexOf",[$h͏_a => (stringIndexOf = $h͏_a)]],["stringSlice",[$h͏_a => (stringSlice = $h͏_a)]]]]]);
+// === 43. ses ./src/error/console.js ===
+({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let WeakSet,arrayFilter,arrayFlatMap,arrayMap,arrayPop,arrayPush,defineProperty,freeze,fromEntries,globalThis,isError,isPrimitive,stringEndsWith,stringIncludes,stringSplit,weaksetAdd,weaksetHas,stringIndexOf,stringSlice;$h͏_imports([["../commons.js", [["WeakSet",[$h͏_a => (WeakSet = $h͏_a)]],["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["arrayFlatMap",[$h͏_a => (arrayFlatMap = $h͏_a)]],["arrayMap",[$h͏_a => (arrayMap = $h͏_a)]],["arrayPop",[$h͏_a => (arrayPop = $h͏_a)]],["arrayPush",[$h͏_a => (arrayPush = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["fromEntries",[$h͏_a => (fromEntries = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["isError",[$h͏_a => (isError = $h͏_a)]],["isPrimitive",[$h͏_a => (isPrimitive = $h͏_a)]],["stringEndsWith",[$h͏_a => (stringEndsWith = $h͏_a)]],["stringIncludes",[$h͏_a => (stringIncludes = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["weaksetAdd",[$h͏_a => (weaksetAdd = $h͏_a)]],["weaksetHas",[$h͏_a => (weaksetHas = $h͏_a)]],["stringIndexOf",[$h͏_a => (stringIndexOf = $h͏_a)]],["stringSlice",[$h͏_a => (stringSlice = $h͏_a)]]]]]);
+
 
 
 
@@ -9944,6 +10307,8 @@ const defineName = (name, fn) => defineProperty(fn, 'name', { value: name });
 /**
  * We special case `console.assert` because it contains `fmt?, ...args` just
  * like the `consoleLevelMethods`, but not in the same place.
+ * We special case `console.dir` because its second argument is not data to be
+ * logged.
  * We special case `console.timeLog` because it contains the same kind of
  * `...args`, but with no format string.
  *
@@ -9951,6 +10316,7 @@ const defineName = (name, fn) => defineProperty(fn, 'name', { value: name });
  */$h͏_once.consoleLevelMethods(consoleLevelMethods);
        const consoleSpecialMethods = freeze([
   ['assert', 'error'], // (value, fmt?, ...args)
+  ['dir', 'log'], // (item, options?)
   ['timeLog', 'log']  // (label?, ...args) no fmt string
 ]);
 
@@ -9970,7 +10336,6 @@ const defineName = (name, fn) => defineProperty(fn, 'name', { value: name });
   ['clear', 'info'], // (), level is not well defined
   ['count', 'info'], // (label?)
   ['countReset', 'info'], // (label?), level is not well defined
-  ['dir', 'log'], // (item, options?)
   ['groupEnd', 'log'], // ()
   // In theory tabular data may be or contain an error. However, we currently
   // do not detect these and may never.
@@ -10392,6 +10757,21 @@ freeze(ErrorInfo);
     }
   });
 
+  const dirMethod = defineName('dir', (value, options) => {
+    const subErrors = [];
+    const dirArg = extractErrorArgs([value], subErrors)[0];
+    if (isPrimitive(options)) {
+      // eslint-disable-next-line @endo/no-polymorphic-call
+      baseConsole.dir(dirArg, options);
+    } else {
+      // https://nodejs.org/docs/latest/api/console.html#consoledirobj-options
+      const { colors, depth, showHidden } = options;
+      // eslint-disable-next-line @endo/no-polymorphic-call
+      baseConsole.dir(dirArg, { colors, depth, showHidden });
+    }
+    logSubErrors('error', subErrors);
+  });
+
   const timeLogMethod = defineName('timeLog', (...timeLogArgs) => {
     if (timeLogArgs.length <= 1) {
       // eslint-disable-next-line @endo/no-polymorphic-call
@@ -10422,6 +10802,7 @@ freeze(ErrorInfo);
     [
       ...levelMethods,
       ['assert', assertMethod],
+      ['dir', dirMethod],
       ['timeLog', timeLogMethod],
       ...otherMethods,
     ],
@@ -10496,6 +10877,9 @@ const indentAfterAllSeps = (str, sep, indents) => {
         defineName(name, (...args) => logWithIndent(name, ...args)),
       ]),
     ]);
+    baseConsole.dir = defineName('dir', (...args) =>
+      logWithIndent('dir', ...args),
+    );
     // https://console.spec.whatwg.org/#grouping
     for (const name of ['group', 'groupCollapsed']) {
       if (baseConsole[name]) {
@@ -10560,7 +10944,7 @@ freeze(defineCausalConsoleFromLogger);
 freeze(filterConsole);
 })()
 ,
-// === 43. ses ./src/error/unhandled-rejection.js ===
+// === 44. ses ./src/error/unhandled-rejection.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FinalizationRegistry,Map,mapGet,mapDelete,WeakMap,mapSet,finalizationRegistryRegister,weakmapSet,weakmapGet,mapEntries,mapHas;$h͏_imports([["../commons.js", [["FinalizationRegistry",[$h͏_a => (FinalizationRegistry = $h͏_a)]],["Map",[$h͏_a => (Map = $h͏_a)]],["mapGet",[$h͏_a => (mapGet = $h͏_a)]],["mapDelete",[$h͏_a => (mapDelete = $h͏_a)]],["WeakMap",[$h͏_a => (WeakMap = $h͏_a)]],["mapSet",[$h͏_a => (mapSet = $h͏_a)]],["finalizationRegistryRegister",[$h͏_a => (finalizationRegistryRegister = $h͏_a)]],["weakmapSet",[$h͏_a => (weakmapSet = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]],["mapEntries",[$h͏_a => (mapEntries = $h͏_a)]],["mapHas",[$h͏_a => (mapHas = $h͏_a)]]]]]);
 
 
@@ -10685,7 +11069,7 @@ freeze(filterConsole);
 };$h͏_once.makeRejectionHandlers(makeRejectionHandlers);
 })()
 ,
-// === 44. ses ./src/error/tame-console.js ===
+// === 45. ses ./src/error/tame-console.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let TypeError,apply,defineProperty,freeze,globalThis,defaultHandler,makeCausalConsole,makeRejectionHandlers;$h͏_imports([["../commons.js", [["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["apply",[$h͏_a => (apply = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./assert.js", [["loggedErrorHandler",[$h͏_a => (defaultHandler = $h͏_a)]]]],["./console.js", [["makeCausalConsole",[$h͏_a => (makeCausalConsole = $h͏_a)]]]],["./unhandled-rejection.js", [["makeRejectionHandlers",[$h͏_a => (makeRejectionHandlers = $h͏_a)]]]]]);
 
 
@@ -10883,7 +11267,7 @@ const wrapLogger = (logger, thisArg) =>
 };$h͏_once.tameConsole(tameConsole);
 })()
 ,
-// === 45. ses ./src/error/tame-v8-error-constructor.js ===
+// === 46. ses ./src/error/tame-v8-error-constructor.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let WeakMap,WeakSet,apply,arrayFilter,arrayJoin,arrayMap,arraySlice,create,defineProperties,freezeRegexp,fromEntries,reflectSet,regexpExec,regexpSearch,weakmapGet,weakmapSet,weaksetAdd,weaksetHas,TypeError;$h͏_imports([["../commons.js", [["WeakMap",[$h͏_a => (WeakMap = $h͏_a)]],["WeakSet",[$h͏_a => (WeakSet = $h͏_a)]],["apply",[$h͏_a => (apply = $h͏_a)]],["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["arrayJoin",[$h͏_a => (arrayJoin = $h͏_a)]],["arrayMap",[$h͏_a => (arrayMap = $h͏_a)]],["arraySlice",[$h͏_a => (arraySlice = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["freezeRegexp",[$h͏_a => (freezeRegexp = $h͏_a)]],["fromEntries",[$h͏_a => (fromEntries = $h͏_a)]],["reflectSet",[$h͏_a => (reflectSet = $h͏_a)]],["regexpExec",[$h͏_a => (regexpExec = $h͏_a)]],["regexpSearch",[$h͏_a => (regexpSearch = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]],["weakmapSet",[$h͏_a => (weakmapSet = $h͏_a)]],["weaksetAdd",[$h͏_a => (weaksetAdd = $h͏_a)]],["weaksetHas",[$h͏_a => (weaksetHas = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]]]]]);
 
 
@@ -11289,7 +11673,7 @@ const CALLSITE_PATTERNS = [
 };$h͏_once.tameV8ErrorConstructor(tameV8ErrorConstructor);
 })()
 ,
-// === 46. ses ./src/error/tame-error-constructor.js ===
+// === 47. ses ./src/error/tame-error-constructor.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_ERROR,apply,construct,defineProperties,setPrototypeOf,getOwnPropertyDescriptor,defineProperty,getOwnPropertyDescriptors,NativeErrors,tameV8ErrorConstructor;$h͏_imports([["../commons.js", [["FERAL_ERROR",[$h͏_a => (FERAL_ERROR = $h͏_a)]],["apply",[$h͏_a => (apply = $h͏_a)]],["construct",[$h͏_a => (construct = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["setPrototypeOf",[$h͏_a => (setPrototypeOf = $h͏_a)]],["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]]]],["../permits.js", [["NativeErrors",[$h͏_a => (NativeErrors = $h͏_a)]]]],["./tame-v8-error-constructor.js", [["tameV8ErrorConstructor",[$h͏_a => (tameV8ErrorConstructor = $h͏_a)]]]]]);
 
 
@@ -11582,7 +11966,7 @@ let initialGetStackString = tamedMethods.getStackString;
 }$h͏_once.default(      tameErrorConstructor);
 })()
 ,
-// === 47. ses ./src/module-load.js ===
+// === 48. ses ./src/module-load.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let getenv,Map,Set,TypeError,arrayJoin,arrayMap,arrayPush,arraySome,create,freeze,generatorNext,generatorThrow,getOwnPropertyNames,isArray,isPrimitive,mapGet,mapHas,mapSet,promiseThen,setAdd,values,weakmapGet,weakmapHas,makeError,annotateError,q,b,X;$h͏_imports([["@endo/env-options", [["getEnvironmentOption",[$h͏_a => (getenv = $h͏_a)]]]],["./commons.js", [["Map",[$h͏_a => (Map = $h͏_a)]],["Set",[$h͏_a => (Set = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayJoin",[$h͏_a => (arrayJoin = $h͏_a)]],["arrayMap",[$h͏_a => (arrayMap = $h͏_a)]],["arrayPush",[$h͏_a => (arrayPush = $h͏_a)]],["arraySome",[$h͏_a => (arraySome = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["generatorNext",[$h͏_a => (generatorNext = $h͏_a)]],["generatorThrow",[$h͏_a => (generatorThrow = $h͏_a)]],["getOwnPropertyNames",[$h͏_a => (getOwnPropertyNames = $h͏_a)]],["isArray",[$h͏_a => (isArray = $h͏_a)]],["isPrimitive",[$h͏_a => (isPrimitive = $h͏_a)]],["mapGet",[$h͏_a => (mapGet = $h͏_a)]],["mapHas",[$h͏_a => (mapHas = $h͏_a)]],["mapSet",[$h͏_a => (mapSet = $h͏_a)]],["promiseThen",[$h͏_a => (promiseThen = $h͏_a)]],["setAdd",[$h͏_a => (setAdd = $h͏_a)]],["values",[$h͏_a => (values = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]],["weakmapHas",[$h͏_a => (weakmapHas = $h͏_a)]]]],["./error/assert.js", [["makeError",[$h͏_a => (makeError = $h͏_a)]],["annotateError",[$h͏_a => (annotateError = $h͏_a)]],["q",[$h͏_a => (q = $h͏_a)]],["b",[$h͏_a => (b = $h͏_a)]],["X",[$h͏_a => (X = $h͏_a)]]]]]);
 
 
@@ -12302,7 +12686,7 @@ const preferAsync = (asyncImpl, _syncImpl) => asyncImpl;
 };$h͏_once.loadNow(loadNow);
 })()
 ,
-// === 48. ses ./src/module-proxy.js ===
+// === 49. ses ./src/module-proxy.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let makeAlias,Proxy,TypeError,create,freeze,mapGet,mapHas,mapSet,ownKeys,reflectGet,reflectGetOwnPropertyDescriptor,reflectHas,reflectIsExtensible,reflectPreventExtensions,toStringTagSymbol,weakmapSet,assert;$h͏_imports([["./module-load.js", [["makeAlias",[$h͏_a => (makeAlias = $h͏_a)]]]],["./commons.js", [["Proxy",[$h͏_a => (Proxy = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["mapGet",[$h͏_a => (mapGet = $h͏_a)]],["mapHas",[$h͏_a => (mapHas = $h͏_a)]],["mapSet",[$h͏_a => (mapSet = $h͏_a)]],["ownKeys",[$h͏_a => (ownKeys = $h͏_a)]],["reflectGet",[$h͏_a => (reflectGet = $h͏_a)]],["reflectGetOwnPropertyDescriptor",[$h͏_a => (reflectGetOwnPropertyDescriptor = $h͏_a)]],["reflectHas",[$h͏_a => (reflectHas = $h͏_a)]],["reflectIsExtensible",[$h͏_a => (reflectIsExtensible = $h͏_a)]],["reflectPreventExtensions",[$h͏_a => (reflectPreventExtensions = $h͏_a)]],["toStringTagSymbol",[$h͏_a => (toStringTagSymbol = $h͏_a)]],["weakmapSet",[$h͏_a => (weakmapSet = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -12505,7 +12889,7 @@ const { quote: q } = assert;
 };$h͏_once.getDeferredExports(getDeferredExports);
 })()
 ,
-// === 49. ses ./src/compartment-evaluate.js ===
+// === 50. ses ./src/compartment-evaluate.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let TypeError,arrayPush,create,getOwnPropertyDescriptors,evadeHtmlCommentTest,evadeImportExpressionTest,rejectSomeDirectEvalExpressions,makeSafeEvaluator;$h͏_imports([["./commons.js", [["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayPush",[$h͏_a => (arrayPush = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]]]],["./transforms.js", [["evadeHtmlCommentTest",[$h͏_a => (evadeHtmlCommentTest = $h͏_a)]],["evadeImportExpressionTest",[$h͏_a => (evadeImportExpressionTest = $h͏_a)]],["rejectSomeDirectEvalExpressions",[$h͏_a => (rejectSomeDirectEvalExpressions = $h͏_a)]]]],["./make-safe-evaluator.js", [["makeSafeEvaluator",[$h͏_a => (makeSafeEvaluator = $h͏_a)]]]]]);
 
 
@@ -12601,7 +12985,7 @@ const { quote: q } = assert;
 };$h͏_once.compartmentEvaluate(compartmentEvaluate);
 })()
 ,
-// === 50. ses ./src/module-instance.js ===
+// === 51. ses ./src/module-instance.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let assert,getDeferredExports,ReferenceError,SyntaxError,TypeError,arrayForEach,arrayIncludes,arrayPush,arraySome,arraySort,create,defineProperty,entries,freeze,isArray,keys,mapGet,weakmapGet,reflectHas,assign,compartmentEvaluate;$h͏_imports([["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]],["./module-proxy.js", [["getDeferredExports",[$h͏_a => (getDeferredExports = $h͏_a)]]]],["./commons.js", [["ReferenceError",[$h͏_a => (ReferenceError = $h͏_a)]],["SyntaxError",[$h͏_a => (SyntaxError = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayForEach",[$h͏_a => (arrayForEach = $h͏_a)]],["arrayIncludes",[$h͏_a => (arrayIncludes = $h͏_a)]],["arrayPush",[$h͏_a => (arrayPush = $h͏_a)]],["arraySome",[$h͏_a => (arraySome = $h͏_a)]],["arraySort",[$h͏_a => (arraySort = $h͏_a)]],["create",[$h͏_a => (create = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["entries",[$h͏_a => (entries = $h͏_a)]],["freeze",[$h͏_a => (freeze = $h͏_a)]],["isArray",[$h͏_a => (isArray = $h͏_a)]],["keys",[$h͏_a => (keys = $h͏_a)]],["mapGet",[$h͏_a => (mapGet = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]],["reflectHas",[$h͏_a => (reflectHas = $h͏_a)]],["assign",[$h͏_a => (assign = $h͏_a)]]]],["./compartment-evaluate.js", [["compartmentEvaluate",[$h͏_a => (compartmentEvaluate = $h͏_a)]]]]]);
 
 
@@ -13105,7 +13489,7 @@ $h͏_once.makeVirtualModuleInstance(makeVirtualModuleInstance);const makeModuleI
 };$h͏_once.makeModuleInstance(makeModuleInstance);
 })()
 ,
-// === 51. ses ./src/module-link.js ===
+// === 52. ses ./src/module-link.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let assert,makeModuleInstance,makeVirtualModuleInstance,Map,ReferenceError,TypeError,entries,isArray,isPrimitive,mapGet,mapHas,mapSet,weakmapGet;$h͏_imports([["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]],["./module-instance.js", [["makeModuleInstance",[$h͏_a => (makeModuleInstance = $h͏_a)]],["makeVirtualModuleInstance",[$h͏_a => (makeVirtualModuleInstance = $h͏_a)]]]],["./commons.js", [["Map",[$h͏_a => (Map = $h͏_a)]],["ReferenceError",[$h͏_a => (ReferenceError = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["entries",[$h͏_a => (entries = $h͏_a)]],["isArray",[$h͏_a => (isArray = $h͏_a)]],["isPrimitive",[$h͏_a => (isPrimitive = $h͏_a)]],["mapGet",[$h͏_a => (mapGet = $h͏_a)]],["mapHas",[$h͏_a => (mapHas = $h͏_a)]],["mapSet",[$h͏_a => (mapSet = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]]]]]);
 
 
@@ -13267,7 +13651,7 @@ function validateModuleSource(moduleSource, moduleSpecifier) {
 };$h͏_once.instantiate(instantiate);
 })()
 ,
-// === 52. ses ./src/compartment.js ===
+// === 53. ses ./src/compartment.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Map,TypeError,WeakMap,arrayFlatMap,assign,defineProperties,identity,promiseThen,toStringTagSymbol,weakmapGet,weakmapSet,setGlobalObjectSymbolUnscopables,setGlobalObjectConstantProperties,setGlobalObjectMutableProperties,setGlobalObjectEvaluators,assert,assertEqual,q,sharedGlobalPropertyNames,load,loadNow,link,getDeferredExports,compartmentEvaluate,makeSafeEvaluator;$h͏_imports([["./commons.js", [["Map",[$h͏_a => (Map = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["WeakMap",[$h͏_a => (WeakMap = $h͏_a)]],["arrayFlatMap",[$h͏_a => (arrayFlatMap = $h͏_a)]],["assign",[$h͏_a => (assign = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["identity",[$h͏_a => (identity = $h͏_a)]],["promiseThen",[$h͏_a => (promiseThen = $h͏_a)]],["toStringTagSymbol",[$h͏_a => (toStringTagSymbol = $h͏_a)]],["weakmapGet",[$h͏_a => (weakmapGet = $h͏_a)]],["weakmapSet",[$h͏_a => (weakmapSet = $h͏_a)]]]],["./global-object.js", [["setGlobalObjectSymbolUnscopables",[$h͏_a => (setGlobalObjectSymbolUnscopables = $h͏_a)]],["setGlobalObjectConstantProperties",[$h͏_a => (setGlobalObjectConstantProperties = $h͏_a)]],["setGlobalObjectMutableProperties",[$h͏_a => (setGlobalObjectMutableProperties = $h͏_a)]],["setGlobalObjectEvaluators",[$h͏_a => (setGlobalObjectEvaluators = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]],["assertEqual",[$h͏_a => (assertEqual = $h͏_a)]],["q",[$h͏_a => (q = $h͏_a)]]]],["./permits.js", [["sharedGlobalPropertyNames",[$h͏_a => (sharedGlobalPropertyNames = $h͏_a)]]]],["./module-load.js", [["load",[$h͏_a => (load = $h͏_a)]],["loadNow",[$h͏_a => (loadNow = $h͏_a)]]]],["./module-link.js", [["link",[$h͏_a => (link = $h͏_a)]]]],["./module-proxy.js", [["getDeferredExports",[$h͏_a => (getDeferredExports = $h͏_a)]]]],["./compartment-evaluate.js", [["compartmentEvaluate",[$h͏_a => (compartmentEvaluate = $h͏_a)]]]],["./make-safe-evaluator.js", [["makeSafeEvaluator",[$h͏_a => (makeSafeEvaluator = $h͏_a)]]]]]);
 
 
@@ -13753,7 +14137,7 @@ defineProperties(InertCompartment, {
 };$h͏_once.makeCompartmentConstructor(makeCompartmentConstructor);
 })()
 ,
-// === 53. ses ./src/get-anonymous-intrinsics.js ===
+// === 54. ses ./src/get-anonymous-intrinsics.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let FERAL_FUNCTION,FERAL_FLOAT64_ARRAY,Map,Set,String,getOwnPropertyDescriptor,getPrototypeOf,iterateArray,iterateMap,iterateSet,iterateString,matchAllRegExp,matchAllSymbol,regexpPrototype,globalThis,assign,AsyncGeneratorFunctionInstance,InertCompartment;$h͏_imports([["./commons.js", [["FERAL_FUNCTION",[$h͏_a => (FERAL_FUNCTION = $h͏_a)]],["FERAL_FLOAT64_ARRAY",[$h͏_a => (FERAL_FLOAT64_ARRAY = $h͏_a)]],["Map",[$h͏_a => (Map = $h͏_a)]],["Set",[$h͏_a => (Set = $h͏_a)]],["String",[$h͏_a => (String = $h͏_a)]],["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["getPrototypeOf",[$h͏_a => (getPrototypeOf = $h͏_a)]],["iterateArray",[$h͏_a => (iterateArray = $h͏_a)]],["iterateMap",[$h͏_a => (iterateMap = $h͏_a)]],["iterateSet",[$h͏_a => (iterateSet = $h͏_a)]],["iterateString",[$h͏_a => (iterateString = $h͏_a)]],["matchAllRegExp",[$h͏_a => (matchAllRegExp = $h͏_a)]],["matchAllSymbol",[$h͏_a => (matchAllSymbol = $h͏_a)]],["regexpPrototype",[$h͏_a => (regexpPrototype = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["assign",[$h͏_a => (assign = $h͏_a)]],["AsyncGeneratorFunctionInstance",[$h͏_a => (AsyncGeneratorFunctionInstance = $h͏_a)]]]],["./compartment.js", [["InertCompartment",[$h͏_a => (InertCompartment = $h͏_a)]]]]]);
 
 
@@ -13909,6 +14293,16 @@ function makeArguments() {
     );
   }
 
+  if (typeof globalThis.URLSearchParams === 'function') {
+    // The URLSearchParams iterator prototype has no name on the global; it is
+    // reachable only by walking an instance. Sample it so the whitelist pass
+    // and harden reach it, mirroring `%ArrayIteratorPrototype%`.
+    intrinsics['%URLSearchParamsIteratorPrototype%'] = getPrototypeOf(
+      // eslint-disable-next-line @endo/no-polymorphic-call
+      new globalThis.URLSearchParams().entries(),
+    );
+  }
+
   if (globalThis.AsyncIterator) {
     intrinsics['%AsyncIteratorHelperPrototype%'] = getPrototypeOf(
       // eslint-disable-next-line @endo/no-polymorphic-call
@@ -13924,7 +14318,7 @@ function makeArguments() {
 };$h͏_once.getAnonymousIntrinsics(getAnonymousIntrinsics);
 })()
 ,
-// === 54. ses ./src/tame-harden.js ===
+// === 55. ses ./src/tame-harden.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let freeze;$h͏_imports([["./commons.js", [["freeze",[$h͏_a => (freeze = $h͏_a)]]]]]);
 
 
@@ -13956,7 +14350,7 @@ function makeArguments() {
 freeze(tameHarden);
 })()
 ,
-// === 55. ses ./src/tame-symbol-constructor.js ===
+// === 56. ses ./src/tame-symbol-constructor.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let Symbol,entries,fromEntries,getOwnPropertyDescriptors,defineProperties,arrayMap,functionBind;$h͏_imports([["./commons.js", [["Symbol",[$h͏_a => (Symbol = $h͏_a)]],["entries",[$h͏_a => (entries = $h͏_a)]],["fromEntries",[$h͏_a => (fromEntries = $h͏_a)]],["getOwnPropertyDescriptors",[$h͏_a => (getOwnPropertyDescriptors = $h͏_a)]],["defineProperties",[$h͏_a => (defineProperties = $h͏_a)]],["arrayMap",[$h͏_a => (arrayMap = $h͏_a)]],["functionBind",[$h͏_a => (functionBind = $h͏_a)]]]]]);
 
 
@@ -14023,7 +14417,7 @@ freeze(tameHarden);
 };$h͏_once.tameSymbolConstructor(tameSymbolConstructor);
 })()
 ,
-// === 56. ses ./src/tame-faux-data-properties.js ===
+// === 57. ses ./src/tame-faux-data-properties.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let getOwnPropertyDescriptor,apply,defineProperty,toStringTagSymbol;$h͏_imports([["./commons.js", [["getOwnPropertyDescriptor",[$h͏_a => (getOwnPropertyDescriptor = $h͏_a)]],["apply",[$h͏_a => (apply = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["toStringTagSymbol",[$h͏_a => (toStringTagSymbol = $h͏_a)]]]]]);
 
 
@@ -14236,7 +14630,7 @@ const throws = thunk => {
 };$h͏_once.tameFauxDataProperties(tameFauxDataProperties);
 })()
 ,
-// === 57. ses ./src/tame-regenerator-runtime.js ===
+// === 58. ses ./src/tame-regenerator-runtime.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let defineProperty,iteratorPrototype,iteratorSymbol,hasOwn;$h͏_imports([["./commons.js", [["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]],["iteratorPrototype",[$h͏_a => (iteratorPrototype = $h͏_a)]],["iteratorSymbol",[$h͏_a => (iteratorSymbol = $h͏_a)]],["hasOwn",[$h͏_a => (hasOwn = $h͏_a)]]]]]);
 
 
@@ -14268,7 +14662,7 @@ const throws = thunk => {
 };$h͏_once.tameRegeneratorRuntime(tameRegeneratorRuntime);
 })()
 ,
-// === 58. ses ./src/shim-arraybuffer-transfer.js ===
+// === 59. ses ./src/shim-arraybuffer-transfer.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let ArrayBuffer,arrayBufferPrototype,arrayBufferSlice,arrayBufferGetByteLength,Uint8Array,typedArraySet,globalThis,TypeError,defineProperty;$h͏_imports([["./commons.js", [["ArrayBuffer",[$h͏_a => (ArrayBuffer = $h͏_a)]],["arrayBufferPrototype",[$h͏_a => (arrayBufferPrototype = $h͏_a)]],["arrayBufferSlice",[$h͏_a => (arrayBufferSlice = $h͏_a)]],["arrayBufferGetByteLength",[$h͏_a => (arrayBufferGetByteLength = $h͏_a)]],["Uint8Array",[$h͏_a => (Uint8Array = $h͏_a)]],["typedArraySet",[$h͏_a => (typedArraySet = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["defineProperty",[$h͏_a => (defineProperty = $h͏_a)]]]]]);
 
 
@@ -14356,7 +14750,7 @@ const throws = thunk => {
 };$h͏_once.shimArrayBufferTransfer(shimArrayBufferTransfer);
 })()
 ,
-// === 59. ses ./src/reporting.js ===
+// === 60. ses ./src/reporting.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let globalThis,assert;$h͏_imports([["./commons.js", [["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]]]]]);
 
 
@@ -14500,8 +14894,9 @@ const mute = () => {};
 };$h͏_once.reportInGroup(reportInGroup);
 })()
 ,
-// === 60. ses ./src/lockdown.js ===
-({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let getenv,FERAL_FUNCTION,FERAL_EVAL,TypeError,arrayFilter,globalThis,is,ownKeys,stringSplit,symbolFor,noEvalEvaluate,getOwnPropertyNames,getPrototypeOf,makeHardener,makeIntrinsicsCollector,removeUnpermittedIntrinsics,tameFunctionConstructors,tameDateConstructor,tameMathObject,tameTemporalObject,tameNaNSideChannel,tameRegExpConstructor,enablePropertyOverrides,tameLocaleMethods,setGlobalObjectConstantProperties,setGlobalObjectMutableProperties,setGlobalObjectEvaluators,makeSafeEvaluator,initialGlobalPropertyNames,tameFunctionToString,tameDomains,tameModuleSource,tameConsole,tameErrorConstructor,assert,makeAssert,getAnonymousIntrinsics,makeCompartmentConstructor,tameHarden,tameSymbolConstructor,tameFauxDataProperties,tameRegeneratorRuntime,shimArrayBufferTransfer,reportInGroup,chooseReporter;$h͏_imports([["@endo/env-options", [["getEnvironmentOption",[$h͏_a => (getenv = $h͏_a)]]]],["@endo/immutable-arraybuffer/shim.js", []],["./commons.js", [["FERAL_FUNCTION",[$h͏_a => (FERAL_FUNCTION = $h͏_a)]],["FERAL_EVAL",[$h͏_a => (FERAL_EVAL = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["is",[$h͏_a => (is = $h͏_a)]],["ownKeys",[$h͏_a => (ownKeys = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["symbolFor",[$h͏_a => (symbolFor = $h͏_a)]],["noEvalEvaluate",[$h͏_a => (noEvalEvaluate = $h͏_a)]],["getOwnPropertyNames",[$h͏_a => (getOwnPropertyNames = $h͏_a)]],["getPrototypeOf",[$h͏_a => (getPrototypeOf = $h͏_a)]]]],["./make-hardener.js", [["makeHardener",[$h͏_a => (makeHardener = $h͏_a)]]]],["./intrinsics.js", [["makeIntrinsicsCollector",[$h͏_a => (makeIntrinsicsCollector = $h͏_a)]]]],["./permits-intrinsics.js", [["default",[$h͏_a => (removeUnpermittedIntrinsics = $h͏_a)]]]],["./tame-function-constructors.js", [["default",[$h͏_a => (tameFunctionConstructors = $h͏_a)]]]],["./tame-date-constructor.js", [["default",[$h͏_a => (tameDateConstructor = $h͏_a)]]]],["./tame-math-object.js", [["default",[$h͏_a => (tameMathObject = $h͏_a)]]]],["./tame-temporal-object.js", [["default",[$h͏_a => (tameTemporalObject = $h͏_a)]]]],["./tame-nan-sidechannel.js", [["tameNaNSideChannel",[$h͏_a => (tameNaNSideChannel = $h͏_a)]]]],["./tame-regexp-constructor.js", [["default",[$h͏_a => (tameRegExpConstructor = $h͏_a)]]]],["./enable-property-overrides.js", [["default",[$h͏_a => (enablePropertyOverrides = $h͏_a)]]]],["./tame-locale-methods.js", [["default",[$h͏_a => (tameLocaleMethods = $h͏_a)]]]],["./global-object.js", [["setGlobalObjectConstantProperties",[$h͏_a => (setGlobalObjectConstantProperties = $h͏_a)]],["setGlobalObjectMutableProperties",[$h͏_a => (setGlobalObjectMutableProperties = $h͏_a)]],["setGlobalObjectEvaluators",[$h͏_a => (setGlobalObjectEvaluators = $h͏_a)]]]],["./make-safe-evaluator.js", [["makeSafeEvaluator",[$h͏_a => (makeSafeEvaluator = $h͏_a)]]]],["./permits.js", [["initialGlobalPropertyNames",[$h͏_a => (initialGlobalPropertyNames = $h͏_a)]]]],["./tame-function-tostring.js", [["tameFunctionToString",[$h͏_a => (tameFunctionToString = $h͏_a)]]]],["./tame-domains.js", [["tameDomains",[$h͏_a => (tameDomains = $h͏_a)]]]],["./tame-module-source.js", [["tameModuleSource",[$h͏_a => (tameModuleSource = $h͏_a)]]]],["./error/tame-console.js", [["tameConsole",[$h͏_a => (tameConsole = $h͏_a)]]]],["./error/tame-error-constructor.js", [["default",[$h͏_a => (tameErrorConstructor = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]],["makeAssert",[$h͏_a => (makeAssert = $h͏_a)]]]],["./get-anonymous-intrinsics.js", [["getAnonymousIntrinsics",[$h͏_a => (getAnonymousIntrinsics = $h͏_a)]]]],["./compartment.js", [["makeCompartmentConstructor",[$h͏_a => (makeCompartmentConstructor = $h͏_a)]]]],["./tame-harden.js", [["tameHarden",[$h͏_a => (tameHarden = $h͏_a)]]]],["./tame-symbol-constructor.js", [["tameSymbolConstructor",[$h͏_a => (tameSymbolConstructor = $h͏_a)]]]],["./tame-faux-data-properties.js", [["tameFauxDataProperties",[$h͏_a => (tameFauxDataProperties = $h͏_a)]]]],["./tame-regenerator-runtime.js", [["tameRegeneratorRuntime",[$h͏_a => (tameRegeneratorRuntime = $h͏_a)]]]],["./shim-arraybuffer-transfer.js", [["shimArrayBufferTransfer",[$h͏_a => (shimArrayBufferTransfer = $h͏_a)]]]],["./reporting.js", [["reportInGroup",[$h͏_a => (reportInGroup = $h͏_a)]],["chooseReporter",[$h͏_a => (chooseReporter = $h͏_a)]]]]]);
+// === 61. ses ./src/lockdown.js ===
+({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let getenv,FERAL_FUNCTION,FERAL_EVAL,TypeError,arrayFilter,globalThis,is,ownKeys,stringSplit,symbolFor,noEvalEvaluate,getOwnPropertyNames,getPrototypeOf,makeHardener,makeIntrinsicsCollector,removeUnpermittedIntrinsics,tameFunctionConstructors,tameDateConstructor,tameMathObject,tameTemporalObject,tameNaNSideChannel,tameRegExpConstructor,tameUrlConstructor,enablePropertyOverrides,tameLocaleMethods,setGlobalObjectConstantProperties,setGlobalObjectMutableProperties,setGlobalObjectEvaluators,makeSafeEvaluator,initialGlobalPropertyNames,tameFunctionToString,tameDomains,tameModuleSource,tameConsole,tameErrorConstructor,assert,makeAssert,getAnonymousIntrinsics,makeCompartmentConstructor,tameHarden,tameSymbolConstructor,tameFauxDataProperties,tameRegeneratorRuntime,shimArrayBufferTransfer,reportInGroup,chooseReporter;$h͏_imports([["@endo/env-options", [["getEnvironmentOption",[$h͏_a => (getenv = $h͏_a)]]]],["@endo/immutable-arraybuffer/shim.js", []],["./commons.js", [["FERAL_FUNCTION",[$h͏_a => (FERAL_FUNCTION = $h͏_a)]],["FERAL_EVAL",[$h͏_a => (FERAL_EVAL = $h͏_a)]],["TypeError",[$h͏_a => (TypeError = $h͏_a)]],["arrayFilter",[$h͏_a => (arrayFilter = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]],["is",[$h͏_a => (is = $h͏_a)]],["ownKeys",[$h͏_a => (ownKeys = $h͏_a)]],["stringSplit",[$h͏_a => (stringSplit = $h͏_a)]],["symbolFor",[$h͏_a => (symbolFor = $h͏_a)]],["noEvalEvaluate",[$h͏_a => (noEvalEvaluate = $h͏_a)]],["getOwnPropertyNames",[$h͏_a => (getOwnPropertyNames = $h͏_a)]],["getPrototypeOf",[$h͏_a => (getPrototypeOf = $h͏_a)]]]],["./make-hardener.js", [["makeHardener",[$h͏_a => (makeHardener = $h͏_a)]]]],["./intrinsics.js", [["makeIntrinsicsCollector",[$h͏_a => (makeIntrinsicsCollector = $h͏_a)]]]],["./permits-intrinsics.js", [["default",[$h͏_a => (removeUnpermittedIntrinsics = $h͏_a)]]]],["./tame-function-constructors.js", [["default",[$h͏_a => (tameFunctionConstructors = $h͏_a)]]]],["./tame-date-constructor.js", [["default",[$h͏_a => (tameDateConstructor = $h͏_a)]]]],["./tame-math-object.js", [["default",[$h͏_a => (tameMathObject = $h͏_a)]]]],["./tame-temporal-object.js", [["default",[$h͏_a => (tameTemporalObject = $h͏_a)]]]],["./tame-nan-sidechannel.js", [["tameNaNSideChannel",[$h͏_a => (tameNaNSideChannel = $h͏_a)]]]],["./tame-regexp-constructor.js", [["default",[$h͏_a => (tameRegExpConstructor = $h͏_a)]]]],["./tame-url-constructor.js", [["default",[$h͏_a => (tameUrlConstructor = $h͏_a)]]]],["./enable-property-overrides.js", [["default",[$h͏_a => (enablePropertyOverrides = $h͏_a)]]]],["./tame-locale-methods.js", [["default",[$h͏_a => (tameLocaleMethods = $h͏_a)]]]],["./global-object.js", [["setGlobalObjectConstantProperties",[$h͏_a => (setGlobalObjectConstantProperties = $h͏_a)]],["setGlobalObjectMutableProperties",[$h͏_a => (setGlobalObjectMutableProperties = $h͏_a)]],["setGlobalObjectEvaluators",[$h͏_a => (setGlobalObjectEvaluators = $h͏_a)]]]],["./make-safe-evaluator.js", [["makeSafeEvaluator",[$h͏_a => (makeSafeEvaluator = $h͏_a)]]]],["./permits.js", [["initialGlobalPropertyNames",[$h͏_a => (initialGlobalPropertyNames = $h͏_a)]]]],["./tame-function-tostring.js", [["tameFunctionToString",[$h͏_a => (tameFunctionToString = $h͏_a)]]]],["./tame-domains.js", [["tameDomains",[$h͏_a => (tameDomains = $h͏_a)]]]],["./tame-module-source.js", [["tameModuleSource",[$h͏_a => (tameModuleSource = $h͏_a)]]]],["./error/tame-console.js", [["tameConsole",[$h͏_a => (tameConsole = $h͏_a)]]]],["./error/tame-error-constructor.js", [["default",[$h͏_a => (tameErrorConstructor = $h͏_a)]]]],["./error/assert.js", [["assert",[$h͏_a => (assert = $h͏_a)]],["makeAssert",[$h͏_a => (makeAssert = $h͏_a)]]]],["./get-anonymous-intrinsics.js", [["getAnonymousIntrinsics",[$h͏_a => (getAnonymousIntrinsics = $h͏_a)]]]],["./compartment.js", [["makeCompartmentConstructor",[$h͏_a => (makeCompartmentConstructor = $h͏_a)]]]],["./tame-harden.js", [["tameHarden",[$h͏_a => (tameHarden = $h͏_a)]]]],["./tame-symbol-constructor.js", [["tameSymbolConstructor",[$h͏_a => (tameSymbolConstructor = $h͏_a)]]]],["./tame-faux-data-properties.js", [["tameFauxDataProperties",[$h͏_a => (tameFauxDataProperties = $h͏_a)]]]],["./tame-regenerator-runtime.js", [["tameRegeneratorRuntime",[$h͏_a => (tameRegeneratorRuntime = $h͏_a)]]]],["./shim-arraybuffer-transfer.js", [["shimArrayBufferTransfer",[$h͏_a => (shimArrayBufferTransfer = $h͏_a)]]]],["./reporting.js", [["reportInGroup",[$h͏_a => (reportInGroup = $h͏_a)]],["chooseReporter",[$h͏_a => (chooseReporter = $h͏_a)]]]]]);
+
 
 
 
@@ -14746,6 +15141,9 @@ const probeHostEvaluators = () => {
     __hardenTaming__ = /** @type {'safe' | 'unsafe'} */ (
       getenv('LOCKDOWN_HARDEN_TAMING', 'safe', ['unsafe'])
     ),
+    urlBlobTaming = /** @type {'retain' | 'remove'} */ (
+      getenv('LOCKDOWN_URL_BLOB_TAMING', 'retain', ['remove'])
+    ),
     dateTaming, // deprecated
     mathTaming, // deprecated
     ...extraOptions
@@ -14862,6 +15260,7 @@ const probeHostEvaluators = () => {
   tameNaNSideChannel();
   addIntrinsics(tameRegExpConstructor(regExpTaming));
   addIntrinsics(tameSymbolConstructor());
+  addIntrinsics(tameUrlConstructor(urlBlobTaming));
   addIntrinsics(shimArrayBufferTransfer());
   addIntrinsics(tameModuleSource());
 
@@ -15087,7 +15486,7 @@ const probeHostEvaluators = () => {
 };$h͏_once.repairIntrinsics(repairIntrinsics);
 })()
 ,
-// === 61. ses ./src/lockdown-shim.js ===
+// === 62. ses ./src/lockdown-shim.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let globalThis,repairIntrinsics;$h͏_imports([["./assert-sloppy-mode.js", []],["./commons.js", [["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./lockdown.js", [["repairIntrinsics",[$h͏_a => (repairIntrinsics = $h͏_a)]]]]]);
 
 
@@ -15127,7 +15526,7 @@ globalThis.repairIntrinsics = options => {
 };
 })()
 ,
-// === 62. ses ./src/compartment-shim.js ===
+// === 63. ses ./src/compartment-shim.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let globalThis,makeCompartmentConstructor,tameFunctionToString,getGlobalIntrinsics,chooseReporter;$h͏_imports([["./commons.js", [["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./compartment.js", [["makeCompartmentConstructor",[$h͏_a => (makeCompartmentConstructor = $h͏_a)]]]],["./tame-function-tostring.js", [["tameFunctionToString",[$h͏_a => (tameFunctionToString = $h͏_a)]]]],["./intrinsics.js", [["getGlobalIntrinsics",[$h͏_a => (getGlobalIntrinsics = $h͏_a)]]]],["./reporting.js", [["chooseReporter",[$h͏_a => (chooseReporter = $h͏_a)]]]]]);
 
 
@@ -15152,14 +15551,14 @@ globalThis.Compartment = makeCompartmentConstructor(
 );
 })()
 ,
-// === 63. ses ./src/assert-shim.js ===
+// === 64. ses ./src/assert-shim.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let globalThis,makeAssert;$h͏_imports([["./commons.js", [["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./error/assert.js", [["makeAssert",[$h͏_a => (makeAssert = $h͏_a)]]]]]);
 
 
 globalThis.assert = makeAssert(undefined, true);
 })()
 ,
-// === 64. ses ./src/console-shim.js ===
+// === 65. ses ./src/console-shim.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';let symbolFor,globalThis,defineCausalConsoleFromLogger,loggedErrorHandler;$h͏_imports([["./commons.js", [["symbolFor",[$h͏_a => (symbolFor = $h͏_a)]],["globalThis",[$h͏_a => (globalThis = $h͏_a)]]]],["./error/console.js", [["defineCausalConsoleFromLogger",[$h͏_a => (defineCausalConsoleFromLogger = $h͏_a)]]]],["./error/assert.js", [["loggedErrorHandler",[$h͏_a => (loggedErrorHandler = $h͏_a)]]]]]);
 
 
@@ -15212,7 +15611,7 @@ globalThis[MAKE_CAUSAL_CONSOLE_FROM_LOGGER_KEY_FOR_SES_AVA] =
   makeCausalConsoleFromLoggerForSesAva;
 })()
 ,
-// === 65. ses ./index.js ===
+// === 66. ses ./index.js ===
 ({imports:$h͏_imports,liveVar:$h͏_live,onceVar:$h͏_once,import:$h͏_import,importMeta:$h͏____meta})=>(function(){'use strict';$h͏_imports([["./src/lockdown-shim.js", []],["./src/compartment-shim.js", []],["./src/assert-shim.js", []],["./src/console-shim.js", []]]);
 })()
 ,
