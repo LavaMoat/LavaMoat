@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "foo": {
+      "packages": { "not a canonical name!": true }
+    }
+  }
+}

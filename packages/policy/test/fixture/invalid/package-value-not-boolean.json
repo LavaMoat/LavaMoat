@@ -1,0 +1,7 @@
+{
+  "resources": {
+    "foo": {
+      "packages": { "foo": "not a boolean!" }
+    }
+  }
+}
