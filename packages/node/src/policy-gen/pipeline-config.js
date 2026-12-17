@@ -15,17 +15,17 @@ import { createPolicyGenVisitor } from './policy-gen-visitor.js'
 import { LANGUAGE_CJS, LANGUAGE_MJS } from '../constants.js'
 
 /**
- * @import {PipelineConfig} from '@endo/parser-pipeline'
+ * @import {WorkerPipelineConfig} from '@endo/parser-pipeline'
  * @import {
- *   PolicyGenAnalysisResults,
+ *   PolicyGenVisitorResults,
  *   PolicyGenWorkerData
  * } from '../internal.js'
  */
 
 /**
- * Builds the `PipelineConfig` for policy-generation parsing.
+ * Builds the `WorkerPipelineConfig` for policy-generation parsing.
  *
- * Registers one `createPolicyGenAnalyzerPass` per language, each configured
+ * Registers one `createPolicyGenVisitor` pass per language, each configured
  * with language-specific globals options. A single pass performs all three
  * logical analyses (globals, builtins, violations) in one AST traversal,
  * returning a named `{ globals, builtins, violations }` result.
@@ -34,7 +34,7 @@ import { LANGUAGE_CJS, LANGUAGE_MJS } from '../constants.js'
  *
  * @param {PolicyGenWorkerData} workerData Worker configuration data provided by
  *   the main thread.
- * @returns {PipelineConfig<[PolicyGenAnalysisResults]>}
+ * @returns {WorkerPipelineConfig<PolicyGenVisitorResults>}
  */
 export const createPolicyGenPipelineConfig = ({
   globalRefs,
@@ -50,9 +50,14 @@ export const createPolicyGenPipelineConfig = ({
     ...globalsOptionsByLanguage[LANGUAGE_CJS],
   }
 
-  /** @type {PipelineConfig<[PolicyGenAnalysisResults]>} */
+  /** @type {WorkerPipelineConfig<PolicyGenVisitorResults>} */
   const config = {
     mjs: {
+      visitorFactories: [
+        () => createPolicyGenVisitor({ ...mjsGlobalsOptions, builtinModules }),
+      ],
+    },
+    mts: {
       visitorFactories: [
         () => createPolicyGenVisitor({ ...mjsGlobalsOptions, builtinModules }),
       ],

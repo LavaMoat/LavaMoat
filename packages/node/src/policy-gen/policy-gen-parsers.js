@@ -15,7 +15,8 @@
  * @import {
  *   LogFn,
  *   OnModuleCompleteFn,
- *   OnModuleStartFn
+ *   OnModuleStartFn,
+ *   PipelineLanguage
  * } from '@endo/parser-pipeline'
  * @import {
  *   BuiltinPolicy,
@@ -26,7 +27,7 @@
  *   CreatePolicyGenWorkerParsersOptions,
  *   ModuleInspectionProgressReporter,
  *   ModuleInspectionResult,
- *   PolicyGenAnalysisResults,
+ *   PolicyGenVisitorResults,
  *   PolicyGenWorkerData,
  *   StructuredViolationsResult,
  *   ViolationsAnalyzerResults
@@ -135,8 +136,8 @@ const formatViolations = (violations, id) => {
 
 /**
  * Creates async `ParserImplementation` instances backed by a single shared
- * worker pool for policy generation — one for ESM (`mjs`) and one for CJS
- * (`cjs`).
+ * worker pool for policy generation — one per pipeline language (`mjs`, `cjs`,
+ * and `mts`).
  *
  * Provide {@link reporterOptions} to track the progress of the module inspection
  * process.
@@ -151,10 +152,7 @@ const formatViolations = (violations, id) => {
  * @param {Map<FileUrlString, ModuleInspectionResult>} inspectionResults Map
  *   populated with per-module inspection results.
  * @param {CreatePolicyGenWorkerParsersOptions} [reporterOptions]
- * @returns {{
- *   mjs: AsyncParserImplementation
- *   cjs: AsyncParserImplementation
- * }}
+ * @returns {Record<PipelineLanguage, AsyncParserImplementation>}
  */
 export const createPolicyGenParsers = (inspectionResults, reporterOptions) => {
   /** @type {NonNullable<CreatePolicyGenWorkerParsersOptions['log']>} */
@@ -194,11 +192,11 @@ export const createPolicyGenParsers = (inspectionResults, reporterOptions) => {
    * Called after each module is fully analyzed. Writes per-module policy data
    * into `inspectionResults` and updates progress reporting.
    *
-   * `analyzerResults` is a one-element tuple containing the combined result
-   * from `createPolicyGenAnalyzerPass`, which performs all three logical
-   * analyses (globals, builtins, violations) in a single AST traversal.
+   * `visitorResults` is a one-element tuple containing the combined result from
+   * `createPolicyGenVisitor`, which performs all three logical analyses
+   * (globals, builtins, violations) in a single AST traversal.
    *
-   * @type {OnModuleCompleteFn<[PolicyGenAnalysisResults]>}
+   * @type {OnModuleCompleteFn<PolicyGenVisitorResults>}
    */
   const onModuleComplete = ({
     location,
