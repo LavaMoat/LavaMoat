@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.0.3
+
+### Patch Changes
+
+- Update endo to v2.4.1
+  
+    - `ses`: `2.3.0` → `2.4.1`
+    - `@endo/compartment-mapper`: `2.4.0` → `2.4.1`
+
 ### Dependencies
 
 * The following workspace dependencies were updated

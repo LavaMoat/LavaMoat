@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.1
+
+### Patch Changes
+
+- Update endo to v2.4.1
+  
+    - `ses`: `2.3.0` → `2.4.1`
+    - `@endo/compartment-mapper`: `2.4.0` → `2.4.1`
+
 ## [3.0.0](https://github.com/LavaMoat/LavaMoat/compare/react-native-lockdown-v2.0.0...react-native-lockdown-v3.0.0) (2026-09-24)
 
 
