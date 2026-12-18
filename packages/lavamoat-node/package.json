@@ -1,6 +1,6 @@
 {
   "name": "lavamoat",
-  "version": "11.1.8",
+  "version": "11.1.9",
   "description": "",
   "repository": {
     "type": "git",
@@ -41,10 +41,10 @@
   "dependencies": {
     "@babel/code-frame": "7.29.7",
     "@babel/highlight": "7.25.9",
-    "@lavamoat/aa": "^5.0.2",
+    "@lavamoat/aa": "^5.0.3",
     "bindings": "1.5.0",
     "htmlescape": "1.1.1",
-    "lavamoat-core": "^19.0.2",
+    "lavamoat-core": "^19.0.3",
     "lavamoat-tofu": "^9.1.1",
     "node-gyp-build": "4.8.4",
     "resolve": "1.22.14",

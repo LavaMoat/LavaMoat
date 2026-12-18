@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.1.0
+
+### Minor Changes
+
+- [#2169](https://github.com/LavaMoat/LavaMoat/pull/2169) [`e45e1fb`](https://github.com/LavaMoat/LavaMoat/commit/e45e1fb4102bb10a1da3139e7b0f77a1ee5ed48c) Thanks [@naugtur](https://github.com/naugtur)! - The `HtmlWebpackPluginInterop` option now also works with webpack's built-in html support (`experiments.html`), injecting the `./lockdown` script as the first tag in `<head>`.
+
+### Patch Changes
+
+- Update endo to v2.4.1
+  
+    - `ses`: `2.3.0` → `2.4.1`
+    - `@endo/compartment-mapper`: `2.4.0` → `2.4.1`
+- Updated dependencies []:
+  - lavamoat-core@19.0.3
+  - @lavamoat/aa@5.0.3
+
 ### Dependencies
 
 * The following workspace dependencies were updated
