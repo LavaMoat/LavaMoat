@@ -70,7 +70,7 @@
     "globals": "17.15.0",
     "husky": "9.1.7",
     "installed-check": "10.0.1",
-    "lint-staged": "17.0.8",
+    "lint-staged": "17.7.0",
     "memfs": "4.68.1",
     "prettier": "3.9.4",
     "prettier-plugin-jsdoc": "1.8.1",
