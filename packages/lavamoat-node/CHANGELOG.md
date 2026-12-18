@@ -1,5 +1,14 @@
 # Changelog
 
+## 11.1.9
+
+### Patch Changes
+
+- Update dependency resolve to v1.22.14
+- Updated dependencies []:
+  - lavamoat-core@19.0.3
+  - @lavamoat/aa@5.0.3
+
 ### Dependencies
 
 * The following workspace dependencies were updated

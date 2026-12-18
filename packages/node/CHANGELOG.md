@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.3
+
+### Patch Changes
+
+- Update endo to v2.4.1
+  
+    - `ses`: `2.3.0` → `2.4.1`
+    - `@endo/compartment-mapper`: `2.4.0` → `2.4.1`
+- Updated dependencies []:
+  - lavamoat-core@19.0.3
+
 ## [2.0.2](https://github.com/LavaMoat/LavaMoat/compare/node-v2.0.1...node-v2.0.2) (2026-11-16)
 
 
