@@ -22,18 +22,20 @@ runs:
       uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version: ${{ inputs.node-version }}
-        cache: npm
+        cache: ${{ inputs.install-dependencies == 'true' && 'npm' || '' }}
+        package-manager-cache: ${{ inputs.install-dependencies == 'true' }}
     - name: Setup Node.js via .nvmrc
       if: ${{ inputs.node-version == '' }}
       uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version-file: .nvmrc
-        cache: npm
+        cache: ${{ inputs.install-dependencies == 'true' && 'npm' || '' }}
+        package-manager-cache: ${{ inputs.install-dependencies == 'true' }}
     - name: Install npm@11
       run: npm install -g npm@next-11 # zizmor: ignore[adhoc-packages]
       shell: ${{ inputs.shell }}
     - name: Install dependencies
-      if: ${{ inputs.install-dependencies }}
+      if: ${{ inputs.install-dependencies == 'true' }}
       run: npm ci --foreground-scripts
       shell: ${{ inputs.shell }}
   using: composite
