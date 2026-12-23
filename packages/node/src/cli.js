@@ -640,6 +640,7 @@ const main = async (args = hideBin(process.argv)) => {
       // but that will only remain true as long as we keep throwing errors out
       // of `check` callbacks.
       if (err) {
+        // TODO: loggerr doesn't handle "cause" at all.
         log.error(err)
       } else {
         yargs.showHelp()

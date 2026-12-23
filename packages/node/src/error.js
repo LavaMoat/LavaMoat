@@ -136,6 +136,18 @@ export const TrustMismatchError = createLavaMoatError(
 )
 
 /**
+ * Error thrown if an attempt is made to strip types from a TypeScript file
+ * which lives under `node_modules`.
+ *
+ * Mirrors Node.js' `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`.
+ */
+export const UnsupportedTypeStrippingError = createLavaMoatError(
+  'UnsupportedTypeStrippingError',
+  ErrorCodes.UnsupportedTypeStripping,
+  class extends Error {}
+)
+
+/**
  * Error thrown if a policy cannot be written to disk
  */
 export const WritePolicyError = createLavaMoatError(

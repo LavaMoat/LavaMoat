@@ -16,6 +16,7 @@
     "strict": true,
     "stripInternal": true,
     "target": "esnext",
+    "noUncheckedIndexedAccess": true,
     "types": ["node", "ses"]
   },
   "extends": "../../../.config/tsconfig.src.json",
