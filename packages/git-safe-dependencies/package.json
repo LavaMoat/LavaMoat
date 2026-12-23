@@ -44,7 +44,7 @@
   "dependencies": {
     "glob": "14.0.6",
     "hosted-git-info": "8.1.0",
-    "js-yaml": "4.3.2",
+    "js-yaml": "4.3.3",
     "lockfile-lint-api": "5.9.2"
   },
   "publishConfig": {
