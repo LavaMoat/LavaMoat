@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "not a canonical name!": {},
+    "foo": {
+      "globals": { "foo": true },
+      "packages": { "also not a canonical name!": true },
+      "bar": {}
+    }
+  }
+}
