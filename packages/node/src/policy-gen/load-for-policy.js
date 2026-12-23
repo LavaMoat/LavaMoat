@@ -6,7 +6,7 @@
  */
 
 import { captureFromMap } from '@endo/compartment-mapper/capture-lite.js'
-import { compactPolicyOverride } from 'lavamoat-core'
+import { compactPolicyOverride } from '@lavamoat/core'
 import { utils as tofuUtils } from 'lavamoat-tofu'
 import { nullImportHook as importHook } from '../compartment/import-hook.js'
 import { makeNodeCompartmentMap } from '../compartment/node-compartment-map.js'
