@@ -7,11 +7,12 @@
 import chalk from 'chalk'
 import nodePath from 'node:path'
 import { stripVTControlCharacters as stripAnsi } from 'node:util'
-import { toPath } from './util.js'
+import { toKeypath, toPath } from './util.js'
 
 export { stripAnsi }
 
 /**
+ * @import {ZodError} from '@lavamoat/policy'
  * @import {ChalkFunction} from 'chalk'
  */
 
@@ -43,6 +44,25 @@ export const colorSplit = (
     .join(delimiterColor(delimiter))
 
 /**
+ * Returns `true` if the path _begins_ with a `.` or `..` segment (e.g.,
+ * `./foo`, `../foo`, or `./../foo`), meaning it is already unambiguously
+ * relative and needs no `./` prefix.
+ *
+ * A segment merely _starting_ with dots (e.g., `..foo`) does not count.
+ *
+ * @param {string} filepath Path to test
+ * @param {Pick<typeof nodePath, 'sep'>} [pathModule] Path implementation
+ *   (defaults to the current platform's); a Windows implementation also accepts
+ *   `/` as a separator
+ * @returns {boolean}
+ */
+export const isExplicitlyRelative = (filepath, pathModule = nodePath) => {
+  const sep = pathModule.sep.replace('\\', '\\\\')
+  const EXPLICIT_RELATIVE = new RegExp(`^\\.{1,2}(?:${sep}|/|$)`)
+  return EXPLICIT_RELATIVE.test(filepath)
+}
+
+/**
  * Given a filepath, displays it as relative or absolute depending on which is
  * fewer characters. Ergo, the "human-readable" path.
  *
@@ -61,7 +81,7 @@ export const hrPath = (filepath, colorOnly) => {
     if (nodePath.isAbsolute(filepath)) {
       const relativePath = nodePath.relative(process.cwd(), filepath)
       if (relativePath.length < filepath.length) {
-        filepath = relativePath.startsWith('..')
+        filepath = isExplicitlyRelative(relativePath)
           ? relativePath
           : `.${nodePath.sep}${relativePath}`
       }
@@ -70,7 +90,7 @@ export const hrPath = (filepath, colorOnly) => {
       if (absolutePath.length < filepath.length) {
         filepath = absolutePath
       } else {
-        filepath = filepath.startsWith('..')
+        filepath = isExplicitlyRelative(filepath)
           ? filepath
           : `.${nodePath.sep}${filepath}`
       }
@@ -152,11 +172,32 @@ export const spinner = chalk.magentaBright.bold
 export const hazard = chalk.yellowBright.bold('⚠')
 
 /**
+ * Formats an error symbol.
+ *
+ * @returns {string}
+ */
+export const fatal = chalk.redBright.bold('✖')
+
+/**
+ * Formats an info symbol.
+ *
+ * @returns {string}
+ */
+export const info = chalk.blueBright.bold('ℹ')
+
+/**
  * Formats a chevron symbol.
  *
  * @returns {string}
  */
 export const chevron = chalk.blackBright('›')
+
+/**
+ * Formats a debug symbol.
+ *
+ * @returns {string}
+ */
+export const note = chalk.grey.bold('■')
 
 /**
  * Clears the current line.
@@ -174,3 +215,26 @@ export const clearLine = () => {
  * @returns {string} Human-readable duration in seconds
  */
 export const seconds = (duration) => `${hrCode(`~${duration.toFixed(2)}`)}`
+
+/**
+ * Prettifies a Zod error.
+ *
+ * Used by {@link assertLavaMoatPolicy}
+ *
+ * @param {ZodError} error Zod error to prettify
+ * @returns {string} Prettified error message
+ */
+export const prettifyZodError = ({ issues: errorIssues }) => {
+  const issues = errorIssues.toSorted(
+    (a, b) => (a.path ?? []).length - (b.path ?? []).length
+  )
+
+  return issues
+    .reduce((acc, { message, path }) => {
+      acc = [...acc, `  ${chevron} ${message}`]
+      return path.length
+        ? [...acc, `    ${chevron} at ${hrCode(toKeypath(path.map(String)))}`]
+        : acc
+    }, /** @type {string[]} */ ([]))
+    .join('\n')
+}

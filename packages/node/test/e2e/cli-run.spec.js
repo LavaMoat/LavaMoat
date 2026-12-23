@@ -6,6 +6,7 @@ import { isPolicy, readPolicy } from '../../src/policy-util.js'
 import { fixtureFinder } from '../test-util.js'
 import { createCLIMacros } from './cli-macros.js'
 import { makeTempdir, runCLI } from './cli-util.js'
+import path from 'node:path'
 
 const fixture = fixtureFinder(import.meta.url)
 
@@ -201,3 +202,26 @@ test('overrides merged back into policy', async (t) => {
     await tempdir[Symbol.asyncDispose]()
   }
 })
+
+test(
+  'policy validation exception formatting',
+  testCLI,
+  [
+    'run',
+    '--policy',
+    path.join(
+      import.meta.dirname,
+      'fixture',
+      'policy-validation',
+      'resolutions.json'
+    ),
+    basic.entrypoint,
+  ],
+  async (t, { stderr }) => {
+    t.true(
+      stderr.includes(
+        ' Unrecognized property: "resolutions". Allowed properties are: "resources", "root" and "include"'
+      )
+    )
+  }
+)
