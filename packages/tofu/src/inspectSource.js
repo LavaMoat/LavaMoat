@@ -76,8 +76,15 @@ function inspectGlobals(
     if (ignoredRefs.includes(name)) {
       return
     }
+    // `typeof x` must not widen narrower usage like `x.y.z`, unless it is
+    // the only way the global is accessed
+    const nonTypeofPaths = paths.filter(
+      ({ parent }) =>
+        !(parent.type === 'UnaryExpression' && parent.operator === 'typeof')
+    )
+    const pathsToInspect = nonTypeofPaths.length ? nonTypeofPaths : paths
     // expose API as granularly as possible
-    paths.forEach((path) => {
+    pathsToInspect.forEach((path) => {
       const parents = getParents(path)
       const {
         path: keyPath,
