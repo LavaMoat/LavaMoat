@@ -20,13 +20,11 @@ const diag = require('./diagnostics')
  */
 
 /**
+ * @import {CanonicalNameMap} from '@lavamoat/aa'
  * @import {
  *   LavaMoatPolicy,
  *   ResourceMetadata
- * } from '@lavamoat/types'
- */
-/** @import {CanonicalNameMap} from '@lavamoat/aa' */
-/**
+ * } from '@lavamoat/policy'
  * @import {
  *   Module,
  *   NormalModule
