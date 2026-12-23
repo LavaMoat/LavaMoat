@@ -4,7 +4,7 @@ const { Script } = require('node:vm')
 
 const sourceDirectory =
   process.argv[2] || resolve(dirname(require.resolve('ses/package.json')), 'src')
-const libDirectory = resolve(__dirname, '../packages/core/lib')
+const libDirectory = resolve(__dirname, '../packages/lavamoat-core/lib')
 
 /**
  * @param {string} filename
